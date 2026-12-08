@@ -1,0 +1,12 @@
+{
+  // BELIGHT サイト設定（Cloudflare Workers）
+  "name": "belight-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

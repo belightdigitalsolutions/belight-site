@@ -1,0 +1,45 @@
+# ===== BELIGHT お知らせ・ブログ 管理画面 (Decap CMS) =====
+# ① GitHubのリポジトリ名（ユーザー名/リポジトリ名）に書き換えてください
+backend:
+  name: github
+  repo: YOUR_GITHUB_USER/belight-site   # ← ここを変更
+  branch: main
+  base_url: https://belightdigitalsolutions.com   # ログイン処理（functions/api）を置くサイト
+  auth_endpoint: api/auth
+
+locale: ja
+site_url: https://belightdigitalsolutions.com
+display_url: https://belightdigitalsolutions.com
+logo_url: https://belightdigitalsolutions.com/img/icon.webp
+media_folder: public/img/news
+public_folder: /img/news
+
+collections:
+  - name: news
+    label: お知らせ・ブログ
+    editor: { preview: false }
+    files:
+      - name: posts
+        label: 記事一覧
+        file: public/data/news.json
+        fields:
+          - name: posts
+            label: 記事
+            label_singular: 記事
+            widget: list
+            summary: "{{fields.date}} ｜ {{fields.title_ja}}"
+            fields:
+              - { name: id, label: "記事ID（半角英数字とハイフン。例: summer-campaign）", widget: string, pattern: ['^[a-z0-9-]+$', '半角英小文字・数字・ハイフンのみ'] }
+              - { name: date, label: 公開日, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { name: category, label: カテゴリー, widget: select, options: [ { label: お知らせ, value: news }, { label: キャンペーン, value: campaign }, { label: ブログ, value: blog } ], default: news }
+              - { name: draft, label: 下書き（オンにするとサイトに表示されません）, widget: boolean, default: false, required: false }
+              - { name: image, label: アイキャッチ画像（横長 1200×630 推奨）, widget: image, required: false }
+              - { name: title_ja, label: タイトル（日本語）, widget: string }
+              - { name: summary_ja, label: 要約（日本語・一覧に表示）, widget: text }
+              - { name: body_ja, label: 本文（日本語）, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list], editor_components: [image] }
+              - { name: title_pt, label: タイトル（ポルトガル語）, widget: string, required: false }
+              - { name: summary_pt, label: 要約（ポルトガル語）, widget: text, required: false }
+              - { name: body_pt, label: 本文（ポルトガル語）, widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list], editor_components: [image] }
+              - { name: title_en, label: タイトル（英語）, widget: string, required: false }
+              - { name: summary_en, label: 要約（英語）, widget: text, required: false }
+              - { name: body_en, label: 本文（英語）, widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list], editor_components: [image] }

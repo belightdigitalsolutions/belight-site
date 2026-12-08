@@ -1,0 +1,7 @@
+BELIGHT site — estrutura do repositório
+
+worker.js       → publica o site e faz o login do painel /admin
+wrangler.jsonc  → configuração da Cloudflare
+public/         → o site (HTML, imagens, painel admin, posts em public/data/news.json)
+
+IMPORTANTE: nas próximas atualizações, NÃO substitua public/data/news.json (é onde ficam os posts escritos pelo painel).
