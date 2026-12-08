@@ -69,9 +69,9 @@
   <p class="lead" data-rv>プランとオプションを選ぶと、月額・初期費用・お支払いのタイミングがすぐに分かります。</p></div></section>
 <section class="band soft" style="padding-top:48px"><div class="wrap"><div class="est">
   <div>
-    <div class="blk" data-rv><h2><span>1</span>プランを選ぶ</h2><div class="pick"><label><input type="radio" name="plan" value="entry"><b>エントリー</b><span class="p num">¥6,900<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps free"><span class="l">初期費用</span> <b class="num">¥0</b></span><small>まずは1ページのサイトから始めたい方に。</small></label><label><input type="radio" name="plan" value="standard" checked><b>スタンダード</b><span class="p num">¥9,800<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps" data-s="30000"><span class="l">初期費用</span> <s class="num">¥30,000</s> <b class="num">¥21,000</b><em>30%OFF</em></span><small>お店をGoogleマップでも見つけてほしい方に。</small></label><label><input type="radio" name="plan" value="premium"><b>プレミアム</b><span class="p num">¥13,800<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps" data-s="50000"><span class="l">初期費用</span> <s class="num">¥50,000</s> <b class="num">¥35,000</b><em>30%OFF</em></span><small>2言語のサイトで、しっかり集客したい方に。</small></label></div></div>
+    <div class="blk" data-rv><h2><span>1</span>プランを選ぶ</h2><div class="pick"><label><input type="radio" name="plan" value="entry"><b>エントリー</b><span class="p num">¥6,900<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps free"><span class="l">初期費用</span> <b class="num">¥0</b></span><small>まずは1ページのサイトから始めたい方に。</small></label><label><input type="radio" name="plan" value="standard" checked><b>スタンダード</b><span class="p num">¥9,800<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps" data-s="30000"><span class="l">初期費用</span> <s class="num">¥30,000</s> <b class="num">¥21,000</b><em>30%OFF</em></span><small>お店をGoogleマップでも見つけてほしい方に。</small></label><label><input type="radio" name="plan" value="premium"><b>プロ</b><span class="p num">¥13,800<small style="font-size:13px;color:var(--mut);font-weight:500">/月（税抜）</small></span><span class="ps" data-s="50000"><span class="l">初期費用</span> <s class="num">¥50,000</s> <b class="num">¥35,000</b><em>30%OFF</em></span><small>2言語のサイトで、しっかり集客したい方に。</small></label></div></div>
     <div class="blk" data-rv><h2><span>2</span>オプション</h2>
-      <label class="optl" id="o-lang"><input type="checkbox" id="lang"><span class="bx"></span><span><b>サイトの言語追加</b><small>すべてのページに2つ目の言語を追加（スタンダードのみ・プレミアムは標準で2言語）</small></span><span class="pp">月額 <b>+¥500</b><br>初期 ¥8,000</span></label>
+      <label class="optl" id="o-lang"><input type="checkbox" id="lang"><span class="bx"></span><span><b>サイトの言語追加</b><small>すべてのページに2つ目の言語を追加（スタンダードのみ・プロは標準で2言語）</small></span><span class="pp">月額 <b>+¥500</b><br>初期 ¥8,000</span></label>
       <label class="optl dis soonopt"><input type="checkbox" disabled><span class="bx"></span><span><b>Instagram月次サポート<span class="soon">準備中</span></b><small>※現在準備中のため、お申し込みはまだ受け付けていません。開始時期はお気軽にお問い合わせください。</small></span><span class="pp">—</span></label>
       <p class="note" id="o-msg" style="margin-top:6px"></p></div>
     <div class="blk camp-blk" data-rv><span class="cb-tag">期間限定</span><h2><span>3</span>オープン記念キャンペーン</h2>
@@ -135,7 +135,7 @@
 <script src="assets/site.js"></script>
 <script>
 {
-const P={entry:{n:'エントリー',m:6900,s:0},standard:{n:'スタンダード',m:9800,s:30000},premium:{n:'プレミアム',m:13800,s:50000}};
+const P={entry:{n:'エントリー',m:6900,s:0},standard:{n:'スタンダード',m:9800,s:30000},premium:{n:'プロ',m:13800,s:50000}};
 const $=id=>document.getElementById(id),yen=n=>'¥'+Math.round(n).toLocaleString('en-US'),tx=n=>'税込 '+yen(n*1.1);
 const h=location.hash.slice(1);if(P[h]){const r=document.querySelector('input[name=plan][value='+h+']');if(r)r.checked=true}
 let R={};
@@ -143,7 +143,7 @@ function calc(){
   const k=document.querySelector('input[name=plan]:checked').value,p=P[k],on=$('promo').checked;
   const langOk=k==='standard';
   $('lang').disabled=!langOk;if(!langOk)$('lang').checked=false;$('o-lang').classList.toggle('dis',!langOk);
-  $('o-msg').textContent=k==='entry'?'エントリーではオプションを追加できません。':k==='premium'?'プレミアムは最初から2言語に対応しています。':'';
+  $('o-msg').textContent=k==='entry'?'エントリーではオプションを追加できません。':k==='premium'?'プロは最初から2言語に対応しています。':'';
   document.querySelectorAll('.pick .ps').forEach(e=>e.classList.toggle('noc',!on));
   const m=p.m+($('lang').checked?500:0);
   const s0=p.s+($('lang').checked?8000:0),disc=on?Math.round(s0*.3):0,s=s0-disc,h1=Math.round(s/2),h2=s-h1;
