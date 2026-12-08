@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://belightdigitalsolutions.com/sitemap.xml
