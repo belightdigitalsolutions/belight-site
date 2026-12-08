@@ -2,7 +2,7 @@
 # ① GitHubのリポジトリ名（ユーザー名/リポジトリ名）に書き換えてください
 backend:
   name: github
-  repo: YOUR_GITHUB_USER/belight-site   # ← ここを変更
+  repo: belightdigitalsolutions/belight-site   # ← ここを変更
   branch: main
   base_url: https://belightdigitalsolutions.com   # ログイン処理（functions/api）を置くサイト
   auth_endpoint: api/auth
