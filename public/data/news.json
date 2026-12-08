@@ -1,34 +1,34 @@
 {
   "posts": [
     {
-      "id": "campaign-start",
-      "date": "2026-12-08",
-      "category": "campaign",
-      "image": "img/news/campaign.webp",
-      "title_ja": "オープン記念キャンペーンを開始しました",
-      "title_en": "Our Opening Campaign has started",
-      "title_pt": "Começou a nossa promoção de abertura",
-      "summary_ja": "スタンダード・プレミアムの初期費用が30%OFF。期間限定のキャンペーンです。",
+      "body_pt": "Para celebrar o lançamento da BELIGHT, a **taxa inicial dos planos Padrão e Premium está com 30% de desconto**.\n\n- Padrão: ¥30,000 → ¥21,000 (sem imposto)\n- Premium: ¥50,000 → ¥35,000 (sem imposto)\n\nO plano Essencial nunca tem taxa inicial. Veja os detalhes na [página da promoção](promo.html).",
       "summary_en": "30% off the setup fee for the Standard and Premium plans, for a limited time.",
-      "summary_pt": "30% de desconto na taxa inicial dos planos Padrão e Premium, por tempo limitado.",
-      "body_ja": "BELIGHTのスタートを記念して、**スタンダード・プレミアムの初期費用を30%OFF**でご提供しています。\n\n- スタンダード：¥30,000 → ¥21,000（税抜）\n- プレミアム：¥50,000 → ¥35,000（税抜）\n\nエントリープランは、いつでも初期費用0円です。詳しくは[キャンペーンページ](promo.html)をご覧ください。",
       "body_en": "To celebrate BELIGHT's launch, the **setup fee for Standard and Premium is 30% off**.\n\n- Standard: ¥30,000 → ¥21,000 (excl. tax)\n- Premium: ¥50,000 → ¥35,000 (excl. tax)\n\nThe Entry plan never has a setup fee. See the [campaign page](promo.html) for details.",
-      "body_pt": "Para celebrar o lançamento da BELIGHT, a **taxa inicial dos planos Padrão e Premium está com 30% de desconto**.\n\n- Padrão: ¥30,000 → ¥21,000 (sem imposto)\n- Premium: ¥50,000 → ¥35,000 (sem imposto)\n\nO plano Essencial nunca tem taxa inicial. Veja os detalhes na [página da promoção](promo.html)."
+      "title_pt": "Começou a nossa promoção de abertura",
+      "date": "2026-12-08",
+      "summary_ja": "スタンダード・プレミアムの初期費用が30%OFF。期間限定のキャンペーンです。",
+      "title_en": "Our Opening Campaign has started",
+      "body_ja": "BELIGHTのスタートを記念して、**スタンダード・プレミアムの初期費用を30%OFF**でご提供しています。\n\n- スタンダード：¥30,000 → ¥21,000（税抜）\n- プレミアム：¥50,000 → ¥35,000（税抜）\n\nエントリープランは、いつでも初期費用0円です。詳しくは[キャンペーンページ](promo.html)をご覧ください。",
+      "id": "campaign-start",
+      "image": "img/news/campaign.webp",
+      "summary_pt": "30% de desconto na taxa inicial dos planos Padrão e Premium, por tempo limitado.",
+      "title_ja": "wow",
+      "category": "campaign"
     },
     {
-      "id": "site-open",
-      "date": "2026-12-07",
-      "category": "news",
-      "image": "img/news/site-open.webp",
-      "title_ja": "BELIGHT Digital Solutionsのサイトを公開しました",
-      "title_en": "The BELIGHT Digital Solutions website is live",
-      "title_pt": "O site da BELIGHT Digital Solutions está no ar",
-      "summary_ja": "月額制のホームページ制作とGoogleマップ対策を、日本語・ポルトガル語・英語でご案内します。",
+      "body_pt": "Lançamos o site oficial da BELIGHT Digital Solutions.\n\nOferecemos sites por mensalidade, Google Maps e design gráfico, em japonês, português e inglês.\n\nConsulta e orçamento grátis. [Fale conosco](contact.html).",
       "summary_en": "Websites on a monthly plan and Google Maps support, in Japanese, Portuguese and English.",
-      "summary_pt": "Sites por mensalidade e Google Maps, em japonês, português e inglês.",
-      "body_ja": "このたび、BELIGHT Digital Solutionsの公式サイトを公開しました。\n\n月額制のホームページ制作、Googleマップ対策、グラフィックデザインを、日本語・ポルトガル語・英語でご提供します。\n\nご相談・お見積りは無料です。お気軽に[お問い合わせ](contact.html)ください。",
       "body_en": "We have launched the official BELIGHT Digital Solutions website.\n\nWe offer websites on a monthly plan, Google Maps support and graphic design, in Japanese, Portuguese and English.\n\nConsultations and quotes are free. Feel free to [contact us](contact.html).",
-      "body_pt": "Lançamos o site oficial da BELIGHT Digital Solutions.\n\nOferecemos sites por mensalidade, Google Maps e design gráfico, em japonês, português e inglês.\n\nConsulta e orçamento grátis. [Fale conosco](contact.html)."
+      "title_pt": "O site da BELIGHT Digital Solutions está no ar",
+      "date": "2026-12-07",
+      "summary_ja": "月額制のホームページ制作とGoogleマップ対策を、日本語・ポルトガル語・英語でご案内します。",
+      "title_en": "The BELIGHT Digital Solutions website is live",
+      "body_ja": "このたび、BELIGHT Digital Solutionsの公式サイトを公開しました。\n\n月額制のホームページ制作、Googleマップ対策、グラフィックデザインを、日本語・ポルトガル語・英語でご提供します。\n\nご相談・お見積りは無料です。お気軽に[お問い合わせ](contact.html)ください。",
+      "id": "site-open",
+      "image": "img/news/site-open.webp",
+      "summary_pt": "Sites por mensalidade e Google Maps, em japonês, português e inglês.",
+      "title_ja": "BELIGHT Digital Solutionsのサイトを公開しました",
+      "category": "news"
     }
   ]
 }
