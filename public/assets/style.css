@@ -1572,3 +1572,25 @@ html:not([lang="ja"]) .plan .pr small{flex-basis:100%}
 .cta2{background:radial-gradient(120% 80% at 100% 0,rgba(0,224,204,.28),transparent 55%),radial-gradient(90% 60% at 0 100%,rgba(0,143,145,.35),transparent 60%),linear-gradient(160deg,#0f3537 0%,#0b1117 58%);color:#fff;box-shadow:0 0 0 1px rgba(0,224,204,.35),0 30px 80px -30px rgba(0,143,145,.6)}
 .cta2::before{display:none;animation:none}
 @media(max-width:860px){.cta2{grid-template-columns:minmax(0,1fr)}.cta2 .dv{height:300px}}
+
+/* ===== rodapé compacto no celular ===== */
+@media(max-width:600px){
+  .ft{padding-top:36px;font-size:12.5px}
+  .ft .g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  .ft .g>div:first-child{grid-column:1/-1}
+  .ft .g>div:nth-child(3){grid-column:1/-1;order:3}
+  .ft .g>div:nth-child(4){order:2}
+  .ft .g>div:nth-child(3) ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .ft img{height:26px;margin-bottom:10px}
+  .ft .g p{margin:0;line-height:1.7}
+  .ft .so{margin-top:14px;gap:8px}
+  .ft .so a{width:36px;height:36px}
+  .ft .so svg{width:16px;height:16px}
+  .ft h4{margin-bottom:8px;font-size:12.5px}
+  .ft ul{gap:6px}
+  .ft li{line-height:1.45}
+  .ft .soon{font-size:9.5px;padding:0 6px;margin-left:4px}
+  .ft .area{margin-top:22px;padding-top:14px}
+  .ft .fbot{margin-top:12px;padding-top:12px;align-items:center;font-size:11.5px}
+  .ft .fbot .totop{width:34px;height:34px}
+}
