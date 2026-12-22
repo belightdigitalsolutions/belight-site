@@ -19,7 +19,7 @@ function md(src){ // tiny markdown: headings, lists, bold, italic, links, images
     return `<p>${inl(b).replace(/\n/g,'<br>')}</p>`}).join('');
 }
 const card=p=>`<a class="nwc" href="${BASE}${L==='ja'?'':L+'/'}news.html?id=${encodeURIComponent(p.id)}">${p.image?`<span class="nwi"><img src="${img(p.image)}" alt="" loading="lazy"></span>`:''}<span class="nwb"><span class="nwm"><time>${fd(p.date)}</time><span class="nwt ${esc(p.category)}">${esc(T[p.category]||p.category||'')}</span></span><b>${esc(f(p,'title'))}</b><span class="nws">${esc(f(p,'summary'))}</span></span></a>`;
-const load=()=>fetch(BASE+'data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>(j.posts||[]).filter(p=>!p.draft).sort((a,b)=>String(b.date).localeCompare(String(a.date))));
+const load=()=>fetch(BASE+'data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>(j.posts||[]).filter(p=>!p.draft&&p.id!=='campaign-start').sort((a,b)=>String(b.date).localeCompare(String(a.date))));
 // home: latest 3
 const home=document.getElementById('news-latest');
 if(home)load().then(ps=>{home.innerHTML=ps.length?ps.slice(0,3).map(card).join(''):`<p class="note">${T.empty}</p>`}).catch(()=>{home.closest('section')?.remove()});
