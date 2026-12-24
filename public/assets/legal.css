@@ -18,3 +18,4 @@
 .legal th{background:#fafafa;font-size:13.5px;white-space:nowrap}
 .legal td:first-child{font-weight:700;color:var(--ink)}
 @media(max-width:640px){.legal .tblw table{min-width:560px}.legal th,.legal td{padding:12px 14px}}
+.lgbar{justify-content:center}
