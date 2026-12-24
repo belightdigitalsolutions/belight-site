@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fogo &amp; Brasa Churrascaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: generoso, festivo, quente, com cara de restaurante de verdade
+   IDEA: a brasa e o espeto do rodízio, o cardápio de couro vinho
+   PICTURE: foto grande da carne com brilho de brasa e faíscas subindo
+   COLOUR and TYPE: vinho #4a0d12, marfim #fbf3e6, brasa #ff6a1a; Oswald + Noto Sans JP
+   LAYOUT: 7 páginas, 2 idiomas (PT/JA), reserva com total ao vivo */
+:root{color-scheme:light;--w:#4a0d12;--w2:#2e070a;--w3:#6a1a1f;--iv:#fbf3e6;--iv2:#f2e4cc;--e:#ff6a1a;--e2:#ffb347;--ink:#2a1414;--mut:#7a5f58;--line:#e6d5ba}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--iv);color:var(--ink);font:16.5px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-family:Oswald,"Noto Sans JP",sans-serif;font-weight:600}
+html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3{font-family:"Noto Sans JP",sans-serif;font-weight:700;letter-spacing:.02em}
+h2{font-size:clamp(30px,4vw,48px)}
+p{margin:0}
+.wrap{width:min(1220px,100% - 32px);margin-inline:auto}
+.band{padding:clamp(48px,7vw,96px) 0}
+.demo{background:var(--e);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:40;background:var(--w2);color:var(--iv)}
+.bar{display:flex;align-items:center;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Oswald;font-weight:700;font-size:22px;letter-spacing:.04em;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+nav.m{margin-left:auto;display:flex;gap:2px}
+nav.m a{text-decoration:none;padding:10px 12px;font-size:15px;color:#e5cfc4;border-bottom:2px solid transparent;white-space:nowrap}
+nav.m a:hover{color:#fff}
+nav.m a[aria-current]{color:#fff;border-color:var(--e)}
+.lang{display:flex;border:1px solid #6a3a36;border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#e5cfc4;font:600 13px/1 "Noto Sans JP";padding:9px 12px;border-radius:999px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed=true]{background:var(--iv);color:var(--w)}
+.burger{display:none;width:46px;height:46px;border:1px solid #6a3a36;background:none;color:#fff;border-radius:10px;font-size:22px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:999px;background:var(--e);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px "Noto Sans JP";transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--e)}
+.btn.ln{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}
+.page{display:none}.page.on{display:block;animation:in .55s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;color:var(--iv);overflow:hidden;background:var(--w2)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-2%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(46,7,10,.94) 0,rgba(46,7,10,.7) 45%,rgba(46,7,10,.15) 80%),linear-gradient(0deg,rgba(46,7,10,.9),transparent 45%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;background:radial-gradient(60% 80% at 70% 110%,rgba(255,106,26,.45),transparent 70%);animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+.sparks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sparks i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--e2);box-shadow:0 0 8px 2px var(--e);animation:spark linear infinite;opacity:0}
+@keyframes spark{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70vh)}}
+.hc{position:relative;z-index:3;padding:clamp(40px,8vw,110px) 0}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,106,26,.18);border:1px solid rgba(255,106,26,.5);font-size:14px;margin-bottom:18px}
+.kick b{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.kick.cl b{background:#ff5050;box-shadow:0 0 10px #ff5050}
+.hero h1{font-size:clamp(44px,7vw,92px);max-width:11em;letter-spacing:.01em}
+html[lang=ja] .hero h1{font-size:clamp(36px,5.6vw,72px)}
+.hero p{font-size:19px;max-width:32em;margin:18px 0 28px;color:#f1ddd2}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{background:var(--w);color:var(--iv)}
+.fg{display:grid;grid-template-columns:repeat(4,1fr)}
+.fg div{padding:24px 20px;border-left:1px solid var(--w3)}
+.fg div:first-child{border-left:0}
+.fg b{display:block;font-family:Oswald;font-size:30px;color:var(--e2);white-space:nowrap}
+.fg span{font-size:14px;color:#e2c8bd}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.ph{border-radius:24px;overflow:hidden;aspect-ratio:4/3.2;box-shadow:0 30px 60px -30px rgba(46,7,10,.6)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.ph:hover img{transform:scale(1.06)}
+.lead{color:var(--mut);margin:16px 0 24px;font-size:17.5px}
+.cuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.cut{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .25s,border-color .25s}
+.cut:hover{transform:translateY(-5px);border-color:var(--e)}
+.cut svg{width:46px;height:46px;margin-bottom:10px}
+.cut h3{font-size:21px}
+.cut p{font-size:14.5px;color:var(--mut)}
+.voice{background:var(--w);color:var(--iv);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.voice .st{font-family:Oswald;font-size:60px;color:var(--e2);line-height:1}
+.voice p{color:#e2c8bd}
+/* cardápio */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.tabs button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;font:600 15px "Noto Sans JP";cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--w);border-color:var(--w);color:var(--iv)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.mi{display:flex;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.mi div{flex:1}
+.mi b{font-size:17px}
+.mi small{display:block;color:var(--mut);font-size:14px}
+.mi .pr{font-family:Oswald;font-size:20px;color:var(--w);white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;background:var(--e);color:#fff;padding:1px 7px;border-radius:999px;vertical-align:2px}
+.note{font-size:14px;color:var(--mut);margin-top:18px}
+/* reservas */
+.rg{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--iv);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--e)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--iv)}
+.cnt span{font-weight:600;font-size:14px}.cnt span small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.cnt div{display:flex;align-items:center;gap:10px}
+.cnt button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--w)}
+.cnt output{min-width:1.5em;text-align:center;font-family:Oswald;font-size:22px}
+.sum{position:sticky;top:96px;background:var(--w);color:var(--iv);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0}
+.sum dt{color:#e2c8bd}.sum dd{margin:0;text-align:right;white-space:nowrap}
+.total{border-top:1px solid var(--w3);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:Oswald;font-size:clamp(34px,4vw,46px);color:var(--e2);white-space:nowrap}
+.ok{display:none;background:#eaf7ee;border:1px solid #a7dbb6;border-radius:12px;padding:12px;font-weight:600}
+/* eventos */
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.evc{border-radius:22px;padding:26px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.evc.hi{background:var(--w);color:var(--iv);border-color:var(--w)}
+.evc.hi p{color:#e2c8bd}
+.evc p{color:var(--mut);flex:1}
+.evc .pr{font-family:Oswald;font-size:28px;color:var(--e)}
+.evc .pr small{font-size:14px;font-family:"Noto Sans JP";color:inherit;opacity:.75}
+/* galeria */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.car figure{flex:0 0 min(78%,560px);scroll-snap-align:start;margin:0;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--w2)}
+.car img{width:100%;height:100%;object-fit:cover}
+.car figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;background:linear-gradient(0deg,rgba(46,7,10,.85),transparent);font-weight:600}
+.cnav{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--w);background:none;color:var(--w);font-size:20px;cursor:pointer}
+.cnav button:hover{background:var(--w);color:var(--iv)}
+/* sobre/contato */
+.tl{list-style:none;padding:0;margin:24px 0 0}
+.tl li{display:grid;grid-template-columns:5em 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:Oswald;font-size:20px;color:var(--e)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px)}
+.hrs{list-style:none;padding:0;margin:14px 0 0}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs li span:last-child{white-space:nowrap}
+.hrs li.today{font-weight:700;color:var(--w)}
+.map{position:relative;border-radius:22px;overflow:hidden;min-height:340px;background:#ebe7df}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.gm{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.gm b{display:block;font-size:16px}.gm .s{color:#e7a500}
+.info{display:grid;gap:10px;margin-top:14px}.info div{display:flex;gap:12px}.info s{text-decoration:none;width:7.5em;flex:none;color:var(--mut)}
+footer{background:var(--w2);color:#d9bfb4;font-size:14px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:30px 0}
+.ft nav{display:flex;flex-wrap:wrap;gap:16px}.ft a{text-decoration:none}.ft a:hover{color:var(--e2)}
+@media(max-width:1060px){
+ nav.m{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--w2);padding:8px 16px 16px;display:none;border-top:1px solid var(--w3)}
+ nav.m.open{display:flex}nav.m a{padding:14px 8px;border-bottom:1px solid var(--w3)}
+ .burger{display:block}.lang{margin-left:auto}
+}
+@media(max-width:900px){.split,.rg,.cg{grid-template-columns:1fr}.cuts{grid-template-columns:1fr 1fr}.ev{grid-template-columns:1fr}.menu{grid-template-columns:1fr}.voice{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.fg div:nth-child(3){border-left:0}.fg div:nth-child(n+3){border-top:1px solid var(--w3)}.sum{position:static}}
+@media(max-width:560px){.cuts,.two{grid-template-columns:1fr}.logo span{display:none}.hero{min-height:620px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sparks{display:none}}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.post{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 40px -30px rgba(74,13,18,.45);display:flex;flex-direction:column;transition:transform .35s}
+.post:hover{transform:translateY(-5px)}
+.pi{aspect-ratio:16/10;background:center/cover no-repeat}
+.pi0{background-image:url(img/fb-3.webp)}.pi1{background-image:url(img/fb-1.webp)}.pi2{background-image:url(img/fb-2.webp)}
+.pb{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pm{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--mut)}
+.pm b{background:var(--w);color:var(--iv);border-radius:999px;padding:1px 10px;font-size:11px;font-weight:600}
+.post h3{font-size:19px;line-height:1.35}
+.post p{margin:0;font-size:14px;color:var(--mut);flex:1}
+.more{font-weight:700;color:var(--e);text-decoration:none;font-size:13.5px}
+.snsh{margin:18px 0 8px;font-weight:700;font-size:14px}
+.sns{display:flex;flex-wrap:wrap;gap:8px}
+.sns a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px;transition:transform .25s}
+.sns a:hover{transform:translateY(-2px)}
+.s-line{background:#06c755}.s-wa{background:#25d366}.s-ig{background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)}.s-fb{background:#1877f2}
+@media(max-width:860px){.posts{grid-template-columns:1fr}}
+.rprep{margin:8px 0 0;font-size:11.5px;color:var(--mut);opacity:.85}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff6a1a"/><path d="M20 7c6 7 9 11 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-5 0-9 2-14z" fill="#fbf3e6"/></svg><span>FOGO &amp; BRASA</span></a>
+  <nav class="m" id="nav"></nav>
+  <div class="lang" role="group" aria-label="Language / 言語"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="pt" aria-pressed="false">PT</button><button data-l="en" aria-pressed="false">EN</button></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<div class="page" id="p-inicio">
+  <section class="hero">
+    <img class="bg" src="img/fb-1.webp" alt="">
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
+    <div class="wrap hc">
+      <span class="kick" id="open"><b></b><span></span></span>
+      <h1 data-t="h1"></h1>
+      <p data-t="hp"></p>
+      <div class="cta"><a class="btn" href="#reservas" data-t="bRes"></a><a class="btn ln" href="#cardapio" data-t="bMenu"></a></div>
+    </div>
+  </section>
+  <section class="facts"><div class="wrap fg">
+    <div><b>15+</b><span data-t="f1"></span></div><div><b>¥4,980</b><span data-t="f2"></span></div><div><b>120</b><span data-t="f3"></span></div><div><b>4,8 ★</b><span data-t="f4"></span></div>
+  </div></section>
+  <section class="band"><div class="wrap split">
+    <div><h2 data-t="rTitle"></h2><p class="lead" data-t="rLead"></p><a class="btn" href="#cardapio" data-t="bMenu"></a></div>
+    <div class="ph"><img src="img/fb-2.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="wrap cuts" id="cuts"></div></section>
+  <section class="band" style="padding-top:0"><div class="wrap voice">
+    <span class="st">4,8</span>
+    <div><h3 style="font-size:24px;margin-bottom:6px" data-t="vT"></h3><p data-t="vP"></p></div>
+    <a class="btn" href="#contato" data-t="bMap"></a>
+  </div></section>
+</div>
+
+<div class="page" id="p-cardapio">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_cardapio"></h2><p class="lead" data-t="mLead"></p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="menu" id="menu" role="tabpanel"></div>
+    <p class="note" data-t="mNote"></p>
+  </div></section>
+</div>
+
+<div class="page" id="p-reservas">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_reservas"></h2><p class="lead" data-t="rsLead"></p>
+    <div class="rg">
+      <form id="form">
+        <div class="two"><label><span data-t="fName"></span><input required autocomplete="name"></label><label><span data-t="fTel"></span><input required inputmode="tel" autocomplete="tel"></label></div>
+        <div class="two"><label><span data-t="fDate"></span><input type="date" id="date" required></label><label><span data-t="fTime"></span><select id="time"></select></label></div>
+        <div class="cnt"><span data-t="cA"></span><div><button type="button" data-c="a" data-d="-1" aria-label="−">−</button><output id="oa">2</output><button type="button" data-c="a" data-d="1" aria-label="+">+</button></div></div>
+        <div class="cnt"><span data-t="cK"></span><div><button type="button" data-c="k" data-d="-1" aria-label="−">−</button><output id="ok2">0</output><button type="button" data-c="k" data-d="1" aria-label="+">+</button></div></div>
+        <div class="cnt"><span data-t="cB"></span><div><button type="button" data-c="b" data-d="-1" aria-label="−">−</button><output id="ob">0</output><button type="button" data-c="b" data-d="1" aria-label="+">+</button></div></div>
+        <label><span data-t="fMsg"></span><textarea rows="3" id="msg"></textarea></label>
+        <button class="btn" type="submit" data-t="fSend"></button><p class="rprep" data-t="rPrep"></p>
+        <p class="ok" id="okm" role="status" data-t="fOk"></p>
+      </form>
+      <aside class="sum" aria-live="polite">
+        <h3 style="font-size:24px" data-t="sT"></h3>
+        <dl id="sumdl"></dl>
+        <div class="total"><span data-t="sTot"></span><b id="tot"></b></div>
+        <p style="font-size:13px;color:#e2c8bd;margin-top:12px" data-t="sNote"></p>
+      </aside>
+    </div>
+  </div></section>
+</div>
+
+<div class="page" id="p-eventos">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_eventos"></h2><p class="lead" data-t="eLead"></p>
+    <div class="ev" id="ev"></div>
+  </div></section>
+</div>
+
+<div class="page" id="p-galeria">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_galeria"></h2><p class="lead" data-t="gLead"></p>
+    <div class="cnav"><button id="prev" aria-label="←">←</button><button id="next" aria-label="→">→</button></div>
+    <div class="car" id="car" tabindex="0"></div>
+  </div></section>
+</div>
+
+<div class="page" id="p-sobre">
+  <section class="band"><div class="wrap split">
+    <div class="ph"><img src="img/fb-3.webp" alt="" loading="lazy"></div>
+    <div><h2 data-t="aT"></h2><p class="lead" data-t="aP1"></p><p data-t="aP2"></p><ul class="tl" id="tl"></ul></div>
+  </div></section>
+</div>
+
+<div class="page" id="p-noticias">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_noticias"></h2><p class="lead" data-t="nLead"></p>
+    <div class="posts" id="posts"></div>
+  </div></section>
+</div>
+
+<div class="page" id="p-contato">
+  <section class="band"><div class="wrap">
+    <h2 data-t="nav_contato"></h2><p class="lead" data-t="cLead"></p>
+    <div class="cg">
+      <div class="map">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#ebe7df"/><path d="M0 0h150v80L0 110z" fill="#cfe8cc"/><path d="M270 220h130v80H250z" fill="#cfe8cc"/><path d="M0 220l100-20 40 30-20 70H0z" fill="#a9d4e4"/><g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M-10 150L410 120"/><path d="M200-10L220 310"/><path d="M300-10L280 310"/></g><path d="M-10 60L410 30" stroke="#f9d77c" stroke-width="14"/><g transform="translate(210 115)"><path d="M0 26C-14 8-18 2-18-8a18 18 0 0 1 36 0C18 2 14 8 0 26z" fill="#ea4335"/><circle cy="-8" r="7" fill="#a50e0e"/></g></svg>
+        <div class="gm"><b>Fogo &amp; Brasa Churrascaria</b><span class="s">★★★★★</span> 4,8 (326) · <span data-t="gmCat"></span></div>
+      </div>
+      <div class="box">
+        <h3 style="font-size:24px" data-t="hT"></h3>
+        <ul class="hrs" id="hrs"></ul>
+        <div class="info"><div><s data-t="iAddr"></s><span data-t="addr"></span></div><div><s data-t="iTel"></s>053-000-0000</div><div><s>WhatsApp · LINE</s>090-0000-0000</div><div><s>Instagram</s>@fogoebrasa.hamamatsu</div><div><s>Facebook</s>Fogo &amp; Brasa Hamamatsu</div><div><s>E-mail</s>info@fogoebrasa.jp</div></div>
+        <p class="snsh" data-t="sns"></p><div class="sns"><a class="s-line" href="#contato">LINE</a><a class="s-wa" href="#contato">WhatsApp</a><a class="s-ig" href="#contato">Instagram</a><a class="s-fb" href="#contato">Facebook</a></div>
+        <div class="cta" style="margin-top:20px"><a class="btn" href="#reservas" data-t="bRes"></a></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap ft"><span data-t="ft"></span><nav id="fnav"></nav></div></footer>
+
+<script>
+{
+const T={
+pt:{rPrep:'Função de reservas em preparo. Se tiver interesse, entre em contato.',demo:'Exemplo do Plano Premium · várias páginas, 2 idiomas (PT/JA), Google Maps (MEO) · feito pela Belight · negócio e dados fictícios',
+nav_inicio:'Início',nav_cardapio:'Cardápio',nav_reservas:'Reservas',nav_eventos:'Festas e eventos',nav_galeria:'Galeria',nav_sobre:'Sobre',nav_noticias:'Novidades',nav_contato:'Contato',nLead:'Novidades, cardápio da estação e eventos do restaurante.',more:'Ler mais',
+posts:[['2026.12.18','Evento','Festa de fim de ano: reservas abertas','O salão de 120 lugares está disponível para confraternizações de dezembro. Peça seu orçamento.'],['2026.12.05','Cardápio','Chegou a costela de 8 horas','Nosso novo corte assado lentamente no carvão já está no rodízio, todos os dias.'],['2026.11.20','Aviso','Horário especial no Ano-Novo','Fechado de 31/12 a 2/1. Voltamos no dia 3 de janeiro às 11:00.']],
+sns:'Siga e fale com a gente',
+open:'Aberto agora · até {h}',closed:'Fechado agora · abre às {h}',
+h1:'Churrasco brasileiro de verdade, no coração de Hamamatsu.',hp:'Rodízio com mais de 15 cortes no espeto, buffet de saladas e sobremesas da casa. Para a família, os amigos e a empresa.',
+bRes:'Reservar mesa',bMenu:'Ver cardápio',bMap:'Ver no Google Maps',
+f1:'cortes no rodízio',f2:'rodízio adulto, com imposto',f3:'lugares, salão para festas',f4:'nota no Google',
+rTitle:'O rodízio passa na sua mesa até você dizer chega.',rLead:'Os passadores trazem picanha, fraldinha, costela e linguiça direto da brasa. Vire a ficha para o verde quando quiser mais, para o vermelho quando quiser uma pausa.',
+cuts:[['Picanha','O corte mais pedido, com a capa de gordura no ponto.'],['Costela','Assada por 8 horas, desmancha no garfo.'],['Fraldinha','Macia e suculenta, temperada só com sal grosso.'],['Linguiça','Receita da casa, levemente apimentada.']],
+vT:'326 avaliações no Google',vP:'“Picanha no ponto e atendimento excelente.” Comentários como esse aparecem no nosso perfil do Google Maps.',
+mLead:'Rodízio completo ou pratos à la carte. Escolha uma categoria.',mNote:'Preços com imposto. Crianças de 6 a 12 anos pagam meia no rodízio; até 5 anos, grátis.',
+tabs:['Rodízio','À la carte','Bebidas','Sobremesas'],
+fName:'Nome',fTel:'Telefone, WhatsApp ou LINE',fDate:'Data',fTime:'Horário',cA:'Adultos',cK:'Crianças<small>6 a 12 anos, meia</small>',cB:'Bebês<small>até 5 anos, grátis</small>',fMsg:'Observações (aniversário, cadeira de bebê…)',fSend:'Pedir reserva',fOk:'Pedido recebido. Este é um site de exemplo, então nada foi enviado de verdade.',
+rsLead:'Escolha a data e o número de pessoas. Confirmamos por WhatsApp ou LINE em até 1 hora.',
+sT:'Resumo da reserva',sTot:'Total estimado',sNote:'Rodízio sem bebidas. O pagamento é feito no restaurante.',sDate:'Data',sTime:'Horário',sA:'Adultos',sK:'Crianças',sB:'Bebês',free:'grátis',choose:'escolha',
+eLead:'Aniversários, confraternizações e festas de empresa no nosso salão de 120 lugares.',
+ev:[['Aniversário','Bolo cortesia para o aniversariante e música na hora do parabéns.','¥4,980','por pessoa'],['Festa de empresa','Salão reservado, rodízio completo e bebidas à vontade por 2 horas.','¥7,500','por pessoa'],['Churrasco para levar','Kit com carnes, farofa, vinagrete e pão de alho para 10 pessoas.','¥18,000','por kit']],
+evBtn:'Pedir orçamento',
+gLead:'Um pouco do nosso dia a dia. Use as setas ou deslize.',gal:['Picanha saindo da brasa','Mesa servida para a família','O salão à noite'],
+aT:'Do Rio Grande do Sul para Shizuoka.',aP1:'A família Oliveira trouxe para o Japão o jeito gaúcho de fazer churrasco: fogo de carvão, sal grosso e muita paciência.',aP2:'Hoje o Fogo & Brasa recebe brasileiros e japoneses que querem a mesma coisa: comer bem e sair feliz.',
+tl:[['2012','Primeiro churrasco para amigos em Hamamatsu'],['2016','Abertura do restaurante, com 40 lugares'],['2021','Novo salão com 120 lugares'],['Hoje','Rodízio, festas e churrasco para levar']],
+cLead:'Estamos perto da estação de Hamamatsu, com estacionamento próprio.',gmCat:'Churrascaria',hT:'Horário',iAddr:'Endereço',iTel:'Telefone',addr:'Naka-ku, Hamamatsu, Shizuoka',
+days:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],closedDay:'Fechado',
+ft:'© 2026 Fogo & Brasa Churrascaria · Site por BELIGHT Digital Solutions'},
+en:{rPrep:'The booking feature is still in preparation. If you are interested, please contact us.',demo:'',
+nav_inicio:'Home',nav_cardapio:'Menu',nav_reservas:'Reservations',nav_eventos:'Parties & Events',nav_galeria:'Gallery',nav_sobre:'About',nav_noticias:'News',nav_contato:'Contact',nLead:'News, seasonal dishes and events at the restaurant.',more:'Read more',
+posts:[['2026.12.18','Event','Year-end parties: now booking','Our 120-seat hall is available for December parties. Ask us for a quote.'],['2026.12.05','Menu','New: 8-hour slow-roasted ribs','Our new cut, roasted slowly over charcoal, is now part of the rodízio every day.'],['2026.11.20','Notice','New Year holiday hours','Closed from Dec 31 to Jan 2. We reopen on January 3 at 11:00.']],
+sns:'Follow us and send a message',
+open:'Open now · until {h}',closed:'Closed now · opens at {h}',
+h1:'Real Brazilian churrasco, in the heart of Hamamatsu.',hp:'All-you-can-eat rodízio with 15+ cuts on the skewer, a salad buffet and homemade desserts. For family, friends and company parties.',
+bRes:'Book a table',bMenu:'See the menu',bMap:'View on Google Maps',
+f1:'cuts in the rodízio',f2:'adult rodízio, tax included',f3:'seats, party hall',f4:'Google rating',
+rTitle:'The rodízio keeps coming to your table until you say stop.',rLead:'Our servers bring picanha, flank, ribs and sausage straight from the grill. Flip your card to green for more, to red for a break.',
+cuts:[['Picanha','Our most popular cut, with the fat cap just right.'],['Ribs','Roasted for 8 hours, falls off the bone.'],['Flank','Tender and juicy, seasoned only with rock salt.'],['Sausage','House recipe, slightly spicy.']],
+vT:'326 reviews on Google',vP:'“Perfect picanha and excellent service.” Reviews like this one appear on our Google Maps profile.',
+mLead:'Full rodízio or à la carte dishes. Choose a category.',mNote:'Prices include tax. Children aged 6 to 12 pay half for the rodízio; under 5 eat free.',
+tabs:['Rodízio','À la carte','Drinks','Desserts'],
+fName:'Name',fTel:'Phone, WhatsApp or LINE',fDate:'Date',fTime:'Time',cA:'Adults',cK:'Children<small>6 to 12, half price</small>',cB:'Babies<small>under 5, free</small>',fMsg:'Notes (birthday, baby chair…)',fSend:'Request booking',fOk:'Request received. This is a sample site, so nothing was actually sent.',
+rsLead:'Choose the date and number of guests. We confirm by WhatsApp or LINE within 1 hour.',
+sT:'Booking summary',sTot:'Estimated total',sNote:'Rodízio without drinks. Payment at the restaurant.',sDate:'Date',sTime:'Time',sA:'Adults',sK:'Children',sB:'Babies',free:'free',choose:'choose',
+eLead:'Birthdays, get-togethers and company parties in our 120-seat hall.',
+ev:[['Birthday','Complimentary cake for the guest of honor and a song at the table.','¥4,980','per person'],['Company party','Private hall, full rodízio and 2 hours of free-flow drinks.','¥7,500','per person'],['Churrasco to go','Kit with meats, farofa, vinaigrette and garlic bread for 10 people.','¥18,000','per kit']],
+evBtn:'Request a quote',
+gLead:'A little of our everyday. Use the arrows or swipe.',gal:['Picanha fresh from the grill','A table set for the family','The hall at night'],
+aT:'From Rio Grande do Sul to Shizuoka.',aP1:'The Oliveira family brought the southern Brazilian way of churrasco to Japan: charcoal fire, rock salt and plenty of patience.',aP2:'Today Fogo & Brasa welcomes Brazilians and Japanese who want the same thing: to eat well and leave happy.',
+tl:[['2012','First churrasco for friends in Hamamatsu'],['2016','Restaurant opens with 40 seats'],['2021','New 120-seat hall'],['Today','Rodízio, parties and churrasco to go']],
+cLead:'We are near Hamamatsu Station, with our own parking lot.',gmCat:'Churrascaria',hT:'Hours',iAddr:'Address',iTel:'Phone',addr:'Naka-ku, Hamamatsu, Shizuoka',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],closedDay:'Closed',
+ft:'© 2026 Fogo & Brasa Churrascaria · Website by BELIGHT Digital Solutions'},
+ja:{rPrep:'予約機能は現在準備中です。ご希望の場合は、お問い合わせください。',demo:'プレミアムプランの例・複数ページ・2言語（日本語／ポルトガル語）・Googleマップ（MEO）・Belight制作・店舗名と内容は架空です',
+nav_inicio:'ホーム',nav_cardapio:'メニュー',nav_reservas:'ご予約',nav_eventos:'宴会・イベント',nav_galeria:'ギャラリー',nav_sobre:'私たちについて',nav_noticias:'お知らせ',nLead:'新メニューやイベント、営業のお知らせです。',more:'続きを読む',
+posts:[['2026.12.18','イベント','忘年会のご予約を受付中です','120席のホールで、12月の忘年会・会社の宴会を承ります。お見積りはお気軽にどうぞ。'],['2026.12.05','メニュー','8時間焼き上げるコステーラが登場','炭火でじっくり焼いた新しい部位を、毎日の食べ放題でお楽しみいただけます。'],['2026.11.20','お知らせ','年末年始の営業について','12月31日〜1月2日はお休みです。1月3日11:00から営業いたします。']],
+sns:'SNS・メッセージで気軽にどうぞ',nav_contato:'アクセス',
+open:'営業中・{h}まで',closed:'準備中・{h}開店',
+h1:'浜松で、本場ブラジルのシュラスコを。',hp:'15種類以上の串焼き肉が席を回る食べ放題「ホディージオ」。サラダバーと自家製デザートも。ご家族、ご友人、会社の集まりに。',
+bRes:'席を予約する',bMenu:'メニューを見る',bMap:'Googleマップで見る',
+f1:'種類の肉',f2:'大人の食べ放題（税込）',f3:'席・宴会ホールあり',f4:'Googleの評価',
+rTitle:'「もう十分」と言うまで、肉が席にやってきます。',rLead:'ピッカーニャ、フラウジーニャ、コステーラ、リングイッサを炭火から直接お持ちします。カードを緑にすればおかわり、赤にすればひと休み。',
+cuts:[['ピッカーニャ','いちばん人気。脂身ごと焼き上げるイチボ。'],['コステーラ','8時間じっくり焼いた骨付きリブ。'],['フラウジーニャ','岩塩だけで味わう、やわらかなカイノミ。'],['リングイッサ','少しスパイシーな自家製ソーセージ。']],
+vT:'Googleのクチコミ326件',vP:'「焼き加減も接客も最高」。そんな声がGoogleマップのプロフィールに届いています。',
+mLead:'食べ放題でも、アラカルトでも。カテゴリーを選んでください。',mNote:'価格は税込。食べ放題は6〜12歳が半額、5歳以下は無料です。',
+tabs:['食べ放題','アラカルト','ドリンク','デザート'],
+fName:'お名前',fTel:'電話番号・WhatsApp・LINE',fDate:'日付',fTime:'時間',cA:'大人',cK:'お子さま<small>6〜12歳・半額</small>',cB:'幼児<small>5歳以下・無料</small>',fMsg:'ご要望（誕生日、ベビーチェアなど）',fSend:'予約をリクエスト',fOk:'リクエストを受け付けました。これは見本サイトのため、実際には送信されていません。',
+rsLead:'日付と人数をお選びください。1時間以内にWhatsAppまたはLINEで確定のご連絡をします。',
+sT:'ご予約内容',sTot:'お見積り合計',sNote:'食べ放題のみ、ドリンク別。お支払いは店頭で。',sDate:'日付',sTime:'時間',sA:'大人',sK:'お子さま',sB:'幼児',free:'無料',choose:'未選択',
+eLead:'誕生日会、歓送迎会、会社の宴会に。120席のホールをご用意しています。',
+ev:[['誕生日','主役の方にケーキをサービス。お祝いの音楽もお任せください。','¥4,980','お一人様'],['会社の宴会','ホール貸切、食べ放題と2時間飲み放題。','¥7,500','お一人様'],['テイクアウトBBQ','肉、ファロッファ、ビナグレッチ、ガーリックパンのセット（10名分）。','¥18,000','1セット']],
+evBtn:'見積もりを依頼',
+gLead:'お店の日常を少しだけ。矢印かスワイプでどうぞ。',gal:['炭火から上がるピッカーニャ','家族でにぎわうテーブル','夜のホール'],
+aT:'リオグランデ・ド・スルから静岡へ。',aP1:'オリベイラ家が日本に持ち込んだのは、南ブラジル流のシュラスコ。炭火、岩塩、そしてじっくり焼く時間です。',aP2:'今ではブラジルの方も日本の方も、同じ目的で来てくださいます。おいしく食べて、笑顔で帰ること。',
+tl:[['2012','浜松で友人向けにシュラスコを始める'],['2016','40席でお店をオープン'],['2021','120席の新ホールを開設'],['現在','食べ放題・宴会・テイクアウト']],
+cLead:'浜松駅から近く、専用駐車場があります。',gmCat:'シュラスコ料理店',hT:'営業時間',iAddr:'住所',iTel:'電話',addr:'静岡県浜松市中区',
+days:['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'],closedDay:'定休日',
+ft:'© 2026 Fogo & Brasa Churrascaria・サイト制作 BELIGHT Digital Solutions'}
+};
+const M=[
+ [{en:['Full rodízio', '15+ cuts, salad buffet and sides'],pt:['Rodízio completo','Mais de 15 cortes, buffet de saladas e acompanhamentos'],ja:['フル食べ放題','15種類以上の肉、サラダバー、サイドメニュー'],p:'¥4,980',t:1},{en:['Lunch rodízio', 'Mon–Fri, 11:30–15:00'],pt:['Rodízio almoço','Seg a sex, 11:30–15:00'],ja:['ランチ食べ放題','平日 11:30〜15:00'],p:'¥2,980'},{en:['Kids rodízio', 'Ages 6 to 12'],pt:['Rodízio criança','6 a 12 anos'],ja:['お子さま食べ放題','6〜12歳'],p:'¥2,490'},{en:['Salad buffet', 'No meat, all you can eat'],pt:['Buffet de saladas','Sem carnes, à vontade'],ja:['サラダバーのみ','肉なし・食べ放題'],p:'¥1,800'}],
+ [{en:['Sizzling picanha', '300 g, rice, beans, farofa and vinaigrette'],pt:['Picanha na chapa','300 g, arroz, feijão, farofa e vinagrete'],ja:['ピッカーニャ鉄板','300g、ライス、フェイジョン、ファロッファ付き'],p:'¥2,680',t:1},{en:['Feijoada', 'Saturdays, with collard greens and orange'],pt:['Feijoada','Sábados, com couve e laranja'],ja:['フェイジョアーダ','土曜限定、ケールとオレンジ添え'],p:'¥1,780'},{en:['Daily plate', 'Meat of the day, rice, beans and salad'],pt:['Prato feito','Carne do dia, arroz, feijão e salada'],ja:['日替わりプレート','本日の肉、ライス、フェイジョン、サラダ'],p:'¥1,380'},{en:['Cheese bread', '10 pieces'],pt:['Porção de pão de queijo','10 unidades'],ja:['ポン・デ・ケージョ','10個'],p:'¥580'}],
+ [{en:['Guaraná Antarctica', '350 ml can'],pt:['Guaraná Antarctica','Lata 350 ml'],ja:['ガラナ・アンタルチカ','350ml缶'],p:'¥280'},{en:['Caipirinha', 'Lime, cachaça and sugar'],pt:['Caipirinha','Limão, cachaça e açúcar'],ja:['カイピリーニャ','ライム、カシャッサ、砂糖'],p:'¥680',t:1},{en:['Fresh juice', 'Passion fruit, mango or acerola'],pt:['Suco natural','Maracujá, manga ou acerola'],ja:['生ジュース','パッションフルーツ、マンゴー、アセロラ'],p:'¥480'},{en:['Free-flow drinks', '2 hours, alcohol included'],pt:['Bebidas à vontade','2 horas, com álcool'],ja:['飲み放題','2時間・アルコール込み'],p:'¥1,800'}],
+ [{en:['Milk pudding', 'Grandma’s recipe'],pt:['Pudim de leite','Receita da vó'],ja:['プジン','おばあちゃんのレシピ'],p:'¥450',t:1},{en:['Passion fruit mousse', ''],pt:['Mousse de maracujá',''],ja:['パッションフルーツのムース',''],p:'¥420'},{en:['Grilled pineapple', 'With cinnamon, straight from the skewer'],pt:['Abacaxi assado','Com canela, direto do espeto'],ja:['焼きパイナップル','シナモン風味、串から直接'],p:'¥380'},{en:['Petit gâteau', 'With vanilla ice cream'],pt:['Petit gâteau','Com sorvete de creme'],ja:['フォンダンショコラ','バニラアイス添え'],p:'¥680'}]
+];
+const H=[null,null,['11:30','22:00'],['11:30','22:00'],['11:30','22:00'],['11:30','23:00'],['11:00','23:00']];
+H[0]=['11:00','21:00'];// segunda fechado
+const PAGES=['inicio','cardapio','reservas','eventos','galeria','sobre','noticias','contato'];
+const cutIc=['M8 30c0-12 10-20 24-20 8 0 14 4 14 10 0 12-14 20-26 20-8 0-12-4-12-10z','M8 12h32v6H8zM8 22h32v6H8zM8 32h32v6H8z','M6 26c6-10 18-14 30-10 6 2 8 8 4 12-8 8-24 8-34-2z','M10 34c-4-4 0-10 6-14l14-10c6-4 12 2 8 8L28 32c-6 6-14 6-18 2z'];
+let L='ja',tab=0,c={a:2,k:0,b:0};
+{const q=new URLSearchParams(location.search).get('l');if(q==='pt'||q==='en')L=q}
+const $=id=>document.getElementById(id);
+const yen=n=>'¥'+n.toLocaleString('en-US');
+function render(){
+ const t=T[L];document.documentElement.lang=L==='ja'?'ja':L==='en'?'en':'pt-BR';
+ document.querySelectorAll('[data-t]').forEach(el=>{const v=t[el.dataset.t];if(typeof v==='string')el.innerHTML=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ const links=PAGES.map(p=>`<a href="#${p}">${t['nav_'+p]}</a>`).join('');
+ $('nav').innerHTML=links;$('fnav').innerHTML=links;
+ $('cuts').innerHTML=t.cuts.map((x,i)=>`<article class="cut"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fbe2d0"/><path d="${cutIc[i]}" fill="#4a0d12" transform="translate(0 0) scale(.9) translate(3 3)"/></svg><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('');
+ $('tabs').innerHTML=t.tabs.map((x,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${x}</button>`).join('');
+ $('menu').innerHTML=M[tab].map(m=>`<div class="mi"><div><b>${m[L][0]}${m.t?`<span class="tag">${L==='ja'?'人気':L==='en'?'Popular':'Favorito'}</span>`:''}</b>${m[L][1]?`<small>${m[L][1]}</small>`:''}</div><span class="pr">${m.p}</span></div>`).join('');
+ $('ev').innerHTML=t.ev.map((e,i)=>`<article class="evc${i===1?' hi':''}"><h3 style="font-size:24px">${e[0]}</h3><p>${e[1]}</p><span class="pr">${e[2]} <small>${e[3]}</small></span><a class="btn${i===1?'':' ln'}" href="#reservas">${t.evBtn}</a></article>`).join('');
+ $('car').innerHTML=t.gal.map((g,i)=>`<figure><img src="img/fb-${i+1}.webp" alt="${g}" loading="lazy"><figcaption>${g}</figcaption></figure>`).join('');
+ $('tl').innerHTML=t.tl.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+ const today=new Date().getDay();
+ $('hrs').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===today?'today':''}"><span>${t.days[d]}</span><span>${d===1?t.closedDay:H[d][0]+'–'+H[d][1]}</span></li>`).join('');
+ const now=new Date(),mm=now.getHours()*60+now.getMinutes(),toM=s=>{const[a,b]=s.split(':');return a*60+ +b};
+ const h=today===1?null:H[today];const isOpen=h&&mm>=toM(h[0])&&mm<toM(h[1]);
+ let nxt=h&&mm<toM(h[0])?h[0]:(H[(today+1)%7]&&(today+1)%7!==1?H[(today+1)%7][0]:H[2][0]);
+ const o=$('open');o.classList.toggle('cl',!isOpen);o.querySelector('span').textContent=isOpen?t.open.replace('{h}',h[1]):t.closed.replace('{h}',nxt);
+ $('posts').innerHTML=t.posts.map((x,i)=>`<article class="post"><div class="pi pi${i}"></div><div class="pb"><span class="pm"><time>${x[0]}</time><b>${x[1]}</b></span><h3>${x[2]}</h3><p>${x[3]}</p><a href="#noticias" class="more">${t.more} →</a></div></article>`).join('');
+ calc();
+}
+function calc(){
+ const t=T[L];$('oa').textContent=c.a;$('ok2').textContent=c.k;$('ob').textContent=c.b;
+ const d=$('date').value,tm=$('time').value;
+ const tot=c.a*4980+c.k*2490;
+ $('sumdl').innerHTML=`<dt>${t.sDate}</dt><dd>${d||t.choose}</dd><dt>${t.sTime}</dt><dd>${tm}</dd><dt>${t.sA} × ${c.a}</dt><dd>${yen(c.a*4980)}</dd><dt>${t.sK} × ${c.k}</dt><dd>${yen(c.k*2490)}</dd><dt>${t.sB} × ${c.b}</dt><dd>${t.free}</dd>`;
+ $('tot').textContent=yen(tot);
+}
+function show(){
+ const h=location.hash.slice(1),p=PAGES.includes(h)?h:'inicio';
+ PAGES.forEach(x=>$('p-'+x).classList.toggle('on',x===p));
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+p));
+ $('nav').classList.remove('open');$('burger').setAttribute('aria-expanded','false');window.scrollTo(0,0);
+}
+$('time').innerHTML=['11:30','12:00','12:30','13:00','18:00','18:30','19:00','19:30','20:00','20:30'].map(x=>`<option>${x}</option>`).join('');
+const dt=new Date();dt.setDate(dt.getDate()+1);$('date').min=new Date().toISOString().slice(0,10);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('fb-lang',L)}catch(e){}render();show()}));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;render()});
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c,min=k==='a'?1:0;c[k]=Math.max(min,Math.min(30,c[k]+ +b.dataset.d));calc()}));
+$('date').addEventListener('change',calc);$('time').addEventListener('change',calc);
+$('form').addEventListener('submit',e=>{e.preventDefault();$('okm').style.display='block'});
+$('burger').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+const car=$('car'),step=()=>car.firstElementChild?car.firstElementChild.offsetWidth+16:300;
+$('prev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));
+$('next').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')car.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')car.scrollBy({left:-step(),behavior:'smooth'})});
+$('sparks').innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;--dx:${(i%2?1:-1)*(10+i*3)}px;animation-duration:${4+(i%5)}s;animation-delay:${(i*0.37)%5}s"></i>`).join('');
+addEventListener('hashchange',show);
+render();show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEOR BEAUTY｜眉毛・まつげ専門サロン（サンプル）</title>
+<meta name="robots" content="noindex">
+<style>
+/* エントリープラン：1ページ・1言語・お問い合わせフォーム */
+:root{--bg:#f7f1ea;--bg2:#efe5d9;--ink:#2b211b;--mut:#7d6b5e;--gold:#a8774b;--gold2:#c79a6b;--dark:#2a201b;--line:#e2d4c3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif,h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:600;letter-spacing:.04em}
+.w{width:min(1120px,calc(100% - 40px));margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(247,241,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(168,119,75,.12)}
+.hd{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.2em;font-size:15px;color:var(--gold)}
+.logo img{width:22px;height:auto}
+nav.m{display:flex;gap:26px;margin-left:auto;font-size:13px;letter-spacing:.08em}
+nav.m a{position:relative;padding:4px 0}
+nav.m a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
+nav.m a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.06em;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s;box-shadow:0 10px 24px -12px rgba(120,70,30,.7)}
+.btn:hover{transform:translateY(-2px);background:#956541}
+.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold2)}
+.btn.ln:hover{background:#fff}
+.hd .btn{padding:10px 18px;font-size:12.5px}
+.bg{display:none;margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center}
+.bg span,.bg span::before,.bg span::after{display:block;width:16px;height:1.5px;background:var(--ink);position:relative;content:""}
+.bg span::before{position:absolute;top:-5px}.bg span::after{position:absolute;top:5px}
+/* hero */
+.hero{padding:56px 0 80px}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.tag{font-size:12px;color:var(--gold);letter-spacing:.16em;font-weight:700}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.35;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--mut);margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/4.6;box-shadow:0 40px 80px -40px rgba(80,50,20,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.chips{position:absolute;left:-22px;bottom:30px;display:flex;gap:10px}
+.chip{background:#fff;border-radius:14px;padding:6px 6px 8px;box-shadow:0 16px 30px -16px rgba(60,30,10,.5);font-size:10.5px;white-space:nowrap;text-align:center;width:96px;animation:fl 5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.6s}.chip:nth-child(3){animation-delay:1.2s}
+.chip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:4px}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.hr{position:relative}
+/* sections */
+section{padding:88px 0}
+.alt{background:var(--bg2)}
+.sh{text-align:center;margin-bottom:44px}
+.sh small{display:block;color:var(--gold);letter-spacing:.3em;font-size:11px;font-weight:700}
+.sh h2{font-size:clamp(26px,3vw,34px);margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -30px rgba(80,50,20,.5);transition:transform .4s}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:18px 20px 22px;text-align:center}
+.card h3{font-size:18px;margin:0}
+.card p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.gal img:first-child{grid-row:span 2}
+.price{max-width:640px;margin:0 auto;display:grid;gap:4px}
+.pr{display:flex;align-items:baseline;gap:14px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.pr b{font-weight:600}
+.pr i{flex:1;border-bottom:1px dotted #cdb79f;transform:translateY(-5px)}
+.pr span{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;color:var(--gold)}
+.pr small{display:block;font-size:12px;color:var(--mut)}
+.note{text-align:center;font-size:12px;color:var(--mut);margin-top:16px}
+.voice{text-align:center;max-width:720px;margin:0 auto}
+.voice blockquote{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(18px,2.2vw,23px);margin:0 0 10px;line-height:1.8}
+.voice cite{font-style:normal;font-size:12.5px;color:var(--mut)}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.acc dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:12px 16px;background:#fff;border-radius:20px;padding:28px}
+.acc dt{color:var(--gold);font-weight:700;font-size:13px}
+.acc dd{margin:0}
+.mapi{border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#efe3d4,#e6d5c1);aspect-ratio:4/3;position:relative}
+.mapi svg{position:absolute;inset:0;width:100%;height:100%}
+/* contact */
+.ct{background:var(--dark);color:#f3e9de;border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.ct h2{font-size:clamp(26px,3vw,34px);margin:0 0 10px}
+.ct p{color:#cdbcab;margin:0 0 18px}
+form{display:grid;gap:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:4px;font-size:12px;color:#d8c6b2}
+input,select,textarea{font:inherit;font-size:14px;color:var(--ink);background:#fbf7f2;border:1px solid transparent;border-radius:12px;padding:11px 14px;outline:none;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(199,154,107,.3)}
+textarea{min-height:96px;resize:vertical}
+.ok{display:none;background:rgba(199,154,107,.18);border:1px solid rgba(199,154,107,.5);border-radius:12px;padding:12px 14px;font-size:13px}
+footer{padding:34px 0 40px;text-align:center;font-size:12px;color:var(--mut)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+ nav.m,.hd>.btn{display:none}.bg{display:flex}
+ nav.m.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg);padding:14px 20px 22px;gap:4px;border-bottom:1px solid var(--line)}
+ nav.m.open a{padding:10px 0;font-size:15px}
+ .hg,.acc,.ct{grid-template-columns:1fr}
+ .hero{padding-top:28px}.hr{order:-1}
+ .chips{left:10px;bottom:12px}.chip{width:70px}
+ .cards{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}
+ .gal img:first-child{grid-row:span 1;grid-column:span 2}
+ .r2{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+  <a class="logo" href="#top"><img src="img/leor-mark.webp" alt="">LEOR BEAUTY</a>
+  <nav class="m" id="nav"><a href="#menu">メニュー</a><a href="#gallery">ギャラリー</a><a href="#price">料金</a><a href="#access">アクセス</a></nav>
+  <a class="btn" href="#contact">ご予約・お問い合わせ</a>
+  <button class="bg" id="bg" aria-label="メニュー" aria-expanded="false"><span></span></button>
+</div></header>
+<main id="top">
+<div class="hero"><div class="w hg">
+  <div class="rv">
+    <span class="tag">眉毛・まつげ専門サロン</span>
+    <h1>あなたの目元を、<br><em>主役に。</em></h1>
+    <p class="lead">眉毛デザイン・ヘナ・ラミネーションを、完全予約制で。<br>お顔立ちに合わせて、自然で美しい目元をおつくりします。</p>
+    <div class="ctas"><a class="btn" href="#contact">ご予約はこちら</a><a class="btn ln" href="#menu">メニューを見る</a></div>
+  </div>
+  <div class="hr rv"><div class="arch"><img src="img/leor-portrait.webp" alt="サロンのイメージ"></div>
+    <div class="chips"><div class="chip"><img src="img/leor-brow.webp" alt="">デザイン</div><div class="chip"><img src="img/leor-lash.webp" alt="">ラミネーション</div><div class="chip"><img src="img/leor-eye.webp" alt="">ヘナ</div></div></div>
+</div></div>
+
+<section class="alt" id="menu"><div class="w">
+  <div class="sh rv"><small>MENU</small><h2>メニュー</h2></div>
+  <div class="cards">
+    <article class="card rv"><img src="img/leor-brow.webp" alt="眉毛デザイン"><div><h3>眉毛デザイン</h3><p>骨格に合わせた自然な形に</p></div></article>
+    <article class="card rv"><img src="img/leor-lash.webp" alt="ラミネーション"><div><h3>ラミネーション</h3><p>毛流れを整えて立体的に</p></div></article>
+    <article class="card rv"><img src="img/leor-eye.webp" alt="ヘナ"><div><h3>ヘナ</h3><p>肌に優しい天然由来の色付け</p></div></article>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="w">
+  <div class="sh rv"><small>GALLERY</small><h2>ギャラリー</h2></div>
+  <div class="gal rv"><img src="img/leor-portrait.webp" alt=""><img src="img/leor-lash.webp" alt=""><img src="img/leor-eye.webp" alt=""><img src="img/leor-brow.webp" alt=""><img src="img/leor-lash.webp" alt="" style="object-position:50% 100%"></div>
+</div></section>
+
+<section class="alt" id="price"><div class="w">
+  <div class="sh rv"><small>PRICE</small><h2>料金</h2></div>
+  <div class="price rv">
+    <div class="pr"><b>眉毛デザイン<small>カウンセリング・ワックス・仕上げ</small></b><i></i><span>¥4,500</span></div>
+    <div class="pr"><b>眉毛デザイン＋ヘナ</b><i></i><span>¥6,000</span></div>
+    <div class="pr"><b>眉毛ラミネーション</b><i></i><span>¥7,500</span></div>
+    <div class="pr"><b>まつげパーマ</b><i></i><span>¥6,800</span></div>
+  </div>
+  <p class="note">表示価格はすべて税込です。初回は約60分を目安にご予約ください。</p>
+</div></section>
+
+<section><div class="w voice rv">
+  <blockquote>「こんなに自然な眉は初めて。<br>毎朝のメイクが楽になりました。」</blockquote>
+  <cite>30代・ご来店のお客様</cite>
+</div></section>
+
+<section class="alt" id="access"><div class="w">
+  <div class="sh rv"><small>ACCESS</small><h2>アクセス</h2></div>
+  <div class="acc">
+    <dl class="rv"><dt>住所</dt><dd>静岡県浜松市中区〇〇町1-2-3 2F</dd><dt>営業時間</dt><dd>10:00〜19:00（完全予約制）</dd><dt>定休日</dt><dd>日曜日</dd><dt>電話</dt><dd>053-000-0000</dd><dt>駐車場</dt><dd>近隣のコインパーキングをご利用ください</dd></dl>
+    <div class="mapi rv" aria-label="周辺地図のイメージ"><svg viewBox="0 0 400 300" aria-hidden="true"><g stroke="#fff" stroke-width="14" fill="none" opacity=".9"><path d="M-10 90 L410 130"/><path d="M120 -10 L160 310"/><path d="M-10 230 L410 210"/><path d="M290 -10 L270 310"/></g><g stroke="#fff" stroke-width="6" fill="none" opacity=".6"><path d="M-10 170 L410 175"/><path d="M60 -10 L80 310"/><path d="M350 -10 L340 310"/></g><rect x="185" y="140" width="60" height="44" rx="6" fill="#d9c3a8"/><g transform="translate(214 128)"><path d="M0 0c-12 0-20 9-20 19 0 14 20 31 20 31s20-17 20-31C20 9 12 0 0 0z" fill="#a8774b"/><circle cy="19" r="7" fill="#fff"/></g><text x="150" y="276" font-size="13" fill="#7d6b5e" font-family="sans-serif">浜松駅から徒歩8分</text></svg></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="w">
+  <div class="ct rv">
+    <div><h2>ご予約・お問い合わせ</h2><p>フォームからお気軽にどうぞ。<br>内容を確認のうえ、ご返信いたします。</p><p style="font-size:13px">電話：053-000-0000<br>受付：10:00〜19:00（日曜定休）</p></div>
+    <form id="f" novalidate>
+      <div class="r2"><label>お名前<input name="n" required autocomplete="name"></label><label>電話番号またはメール<input name="c" required></label></div>
+      <div class="r2"><label>ご希望のメニュー<select name="m"><option>眉毛デザイン</option><option>眉毛デザイン＋ヘナ</option><option>眉毛ラミネーション</option><option>まつげパーマ</option></select></label><label>ご希望日<input type="date" name="d"></label></div>
+      <label>メッセージ<textarea name="t" placeholder="ご質問やご要望があればご記入ください"></textarea></label>
+      <button class="btn" type="submit">送信する</button>
+      <p class="ok" id="ok">送信しました。※これはサンプルサイトのため、実際には送信されません。</p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer>© LEOR BEAUTY</footer>
+<script>
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav'),bg=document.getElementById('bg');
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.n.value.trim()||!f.c.value.trim()){f.reportValidity();return}document.getElementById('ok').style.display='block'});}
+</script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RM Reform — Reformas sob medida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..800&family=Manrope:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: luxo discreto e minimalista — calmo, preciso, com ar; um ateliê de interiores de alto padrão.
+   IDEA: catálogo de arquitetura: abertura com painel de projeto, coleção com fichas técnicas, serviços com vitrine.
+   PICTURE: as fotos reais em tela cheia, reveladas por cortinas; vitrine fixa que troca a foto; foto que se abre para tela cheia.
+   COLOUR and TYPE: carvão profundo, marfim, laranja do logo em fios e gestos; Archivo larga e leve + Manrope (Noto Sans JP no japonês).
+   LAYOUT: cantos retos, linhas de 1px, títulos leves com fecho em negrito, muito espaço entre seções. */
+:root{color-scheme:dark;
+--o1:#ffb46a;--o2:#fc913c;--o3:#e0661c;
+--k0:#0f0f0f;--k1:#151515;--k2:#1c1c1c;
+--ink:#f2eee8;--mute:#9e9990;--line:rgba(242,238,232,.12);
+--grad:linear-gradient(110deg,var(--o1),var(--o2) 50%,var(--o3));
+--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+--wide:"Archivo",system-ui,sans-serif;--sans:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.7,0,.2,1);--soft:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--k0);color:var(--ink);font:300 16px/1.75 var(--sans);overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--wide);font-stretch:125%;font-weight:300;line-height:1.05;margin:0;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,68px)}
+h3{font-size:20px;font-weight:400;font-stretch:115%;letter-spacing:-.01em}
+b{font-weight:700}
+p{margin:0}
+.wrap{max-width:1360px;margin:0 auto}
+.band{position:relative;padding:clamp(100px,12vw,190px) max(5vw,16px)}
+.lbl{display:inline-flex;align-items:center;gap:14px;font:500 13px var(--sans);color:var(--o1);margin-bottom:24px}
+.lbl::before{content:"";width:40px;height:1px;background:var(--grad)}
+.lead{font-size:17px;color:var(--mute);max-width:54ch}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:0 28px;border:1px solid rgba(242,238,232,.35);background:transparent;color:var(--ink);font:500 15px var(--sans);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease);z-index:-1}
+.btn:hover{color:#121212;border-color:transparent}.btn:hover::before{transform:scaleY(1)}
+.btn.solid{background:var(--grad);color:#121212;border-color:transparent}
+.btn.solid::before{background:var(--ink)}
+.btn span{display:inline-block;transition:transform .5s var(--ease)}.btn:hover span{transform:translateX(5px)}
+.btn em{font-style:normal}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--o1);outline-offset:3px}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;background:var(--noise);opacity:.045;pointer-events:none;z-index:95;animation:grain 1.4s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-5%,-2%)}}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--soft),transform 1.2s var(--soft);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.fill{background:linear-gradient(90deg,var(--ink) 0 50%,rgba(242,238,232,.14) 50% 100%);background-size:200% 100%;background-position:calc(100% - var(--p,0)*100%) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* cortina de imagem */
+.js .wipe{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease);transition-delay:var(--d,0s)}
+.js .wipe img{transform:scale(1.3);transition:transform 1.8s var(--ease);transition-delay:var(--d,0s)}
+.js .wipe.in{clip-path:inset(0)}.js .wipe.in img{transform:scale(1)}
+
+/* intro, progresso, cursor */
+.loader{position:fixed;inset:0;z-index:200;display:none;pointer-events:none}
+.js .loader{display:block}
+.loader i{position:absolute;inset:0;background:var(--k0);transition:transform 1.1s var(--ease)}
+.loader i:first-child{background:var(--o2);transition-delay:.12s}
+.loader img{position:absolute;left:50%;top:50%;width:120px;transform:translate(-50%,-50%);animation:lin 1s var(--soft) both;transition:opacity .4s}
+@keyframes lin{from{opacity:0;filter:blur(10px);transform:translate(-50%,-40%)}}
+.loader.done i{transform:translateY(-100%)}.loader.done img{opacity:0}
+.loader.gone{display:none}
+.progress{position:fixed;left:0;top:0;height:1px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:80}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--o2);pointer-events:none;z-index:150;opacity:0;transition:width .35s var(--soft),height .35s var(--soft),margin .35s var(--soft),background .35s,opacity .3s;mix-blend-mode:difference;display:grid;place-items:center;font:500 12px var(--sans);color:transparent}
+.cur.on{opacity:1}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--ink);color:#000;mix-blend-mode:normal}
+@media(pointer:coarse){.cur{display:none}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+header.solid{background:rgba(15,15,15,.82);backdrop-filter:blur(18px);border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:26px;max-width:1440px;margin:0 auto;padding:16px max(5vw,16px)}
+.logo img{height:50px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-size:14px;color:#ddd8d0;position:relative;padding:12px 0;white-space:nowrap}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--o2);transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease)}
+nav a:hover::after{transform:scaleX(1);transform-origin:0 50%}
+.bar .btn{min-height:46px;padding:0 20px;font-size:14px}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{min-width:44px;height:44px;padding:0 12px;border:0;background:transparent;color:var(--mute);font:500 13px var(--sans);cursor:pointer;position:relative;isolation:isolate;transition:color .4s}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button::before{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease);z-index:-1}
+.lang button[aria-pressed=true]{color:#121212}.lang button[aria-pressed=true]::before{transform:scaleY(1)}
+.lang button:not([aria-pressed=true]):hover{color:var(--ink)}
+.menu{display:none;width:46px;height:46px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;position:relative}
+.menu i,.menu i::before{position:absolute;left:13px;right:13px;height:1px;background:currentColor;content:"";transition:transform .4s var(--ease)}
+.menu i{top:19px}.menu i::before{left:0;right:0;top:7px}
+.menu[aria-expanded=true] i{transform:translateY(3.5px) rotate(45deg)}.menu[aria-expanded=true] i::before{transform:translateY(-7px) rotate(-90deg)}
+@media(max-width:1240px){.bar>.btn{display:none}}
+@media(max-width:980px){.menu{display:block}.lang{margin-left:auto}#nav{position:fixed;inset:82px 0 auto 0;flex-direction:column;gap:0;background:var(--k0);border-bottom:1px solid var(--line);padding:10px max(5vw,16px) 26px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease)}#nav.open{clip-path:inset(0)}#nav a{font:300 28px var(--wide);font-stretch:125%;padding:13px 0;border-bottom:1px solid var(--line)}#nav a::after{display:none}.logo img{height:44px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:130px max(5vw,16px) 0}
+.slides{position:absolute;inset:-3%;z-index:-2;transition:transform .8s var(--soft)}
+.slide{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.6s var(--ease)}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 9s linear}
+.slide.on{clip-path:inset(0);z-index:1}.slide.on img{transform:scale(1.02)}
+.slide.prev{clip-path:inset(0);z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(15,15,15,.96) 4%,rgba(15,15,15,.35) 45%,rgba(15,15,15,.15) 65%,rgba(15,15,15,.6)),radial-gradient(ellipse 50% 40% at 50% 100%,rgba(252,145,60,.2),transparent 70%),linear-gradient(90deg,rgba(15,15,15,.62),transparent 62%)}
+.hero .lbl,.hero h1,.hrow p{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+@media(max-width:700px){.hero::before{background:linear-gradient(0deg,rgba(15,15,15,.97) 30%,rgba(15,15,15,.55) 70%,rgba(15,15,15,.65))}}
+.hero .lbl{color:#e6e1da}
+.hero h1{font-size:clamp(54px,10vw,164px);line-height:.92;letter-spacing:-.045em}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .c{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.hero.go h1 .c{transform:none}
+.hero h1 .bold{font-weight:700}
+.hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-top:clamp(20px,3vh,34px)}
+.hrow p{color:#d6d1c9;max-width:46ch}
+.hctl{display:flex;align-items:center;gap:20px}
+.hcount{font-size:14px;color:#d4cfc7}
+.hcount b{color:var(--ink);font-weight:600}
+.harr{display:flex}
+.harr button{width:50px;height:50px;border:1px solid rgba(242,238,232,.3);background:transparent;color:var(--ink);font-size:17px;cursor:pointer;transition:background .4s,color .4s}
+.harr button+button{border-left:0}
+.harr button:hover{background:var(--ink);color:#121212}
+/* painel de projeto */
+.finder{position:relative;margin-top:clamp(26px,4vh,44px);background:rgba(20,20,20,.74);backdrop-filter:blur(22px);border:1px solid var(--line);border-bottom:0}
+.ftabs{display:flex;border-bottom:1px solid var(--line)}
+.ftabs button{min-height:52px;padding:0 26px;background:none;border:0;color:var(--mute);font:500 15px var(--sans);cursor:pointer;position:relative}
+.ftabs button[aria-selected=true]{color:var(--ink)}
+.ftabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.fgrid label{display:grid;gap:2px;padding:16px 24px;border-right:1px solid var(--line);font-size:13px;color:var(--mute)}
+.fgrid select{appearance:none;background:transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23fc913c' stroke-width='1.5'/></svg>") right 2px center no-repeat;border:0;color:var(--ink);font:500 16px var(--sans);padding:6px 22px 6px 0;min-height:40px;cursor:pointer;width:100%}
+.fgrid select option{background:#222}
+.fgrid .btn{min-height:auto;margin:12px;padding:0 32px}
+.hbar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);z-index:2}
+.hbar.run{animation:hb 7s linear forwards}
+@keyframes hb{to{transform:scaleX(1)}}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid label{border-bottom:1px solid var(--line)}.fgrid .btn{grid-column:1/-1;min-height:54px}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}.fgrid label{border-right:0}.ftabs button{flex:1;padding:0 14px}.hctl{width:100%;justify-content:space-between}}
+
+/* ateliê */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.duo{position:relative;aspect-ratio:1/1.08}
+.duo figure{position:absolute;margin:0;overflow:hidden}
+.duo .a{left:0;top:0;width:62%;height:82%}
+.duo .b{right:0;bottom:0;width:52%;height:58%;box-shadow:0 40px 80px -30px #000;outline:12px solid var(--k0)}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo::before{content:"";position:absolute;right:6%;top:6%;width:44%;height:40%;border:1px solid rgba(252,145,60,.5)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.facts div{padding:22px 18px 0 0;position:relative}
+.facts div::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--grad);transition:width 1.2s var(--ease);transition-delay:var(--d,0s)}
+.facts.in div::before{width:100%}
+.facts b{display:block;font:500 17px var(--wide);font-stretch:115%;margin-bottom:4px}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.intro .wrap{grid-template-columns:1fr}.duo{max-width:560px}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.facts div{padding:18px 0 0}}
+
+/* coleção */
+.col{background:var(--k1)}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 40px;margin-bottom:50px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{min-height:44px;padding:0 20px;border:1px solid var(--line);background:transparent;color:var(--mute);font:400 15px var(--sans);cursor:pointer;position:relative;isolation:isolate;transition:color .4s,border-color .4s}
+.filters button::before{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease);z-index:-1}
+.filters button:hover{color:var(--ink);border-color:rgba(242,238,232,.35)}
+.filters button[aria-pressed=true]{color:#141414;border-color:transparent;font-weight:500}
+.filters button[aria-pressed=true]::before{transform:scaleY(1)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pc{background:var(--k2);border:1px solid var(--line);transition:border-color .5s,transform .6s var(--soft);cursor:pointer;text-align:left;color:var(--ink);padding:0;font:inherit}
+.pc:hover{border-color:rgba(252,145,60,.5);transform:translateY(-6px)}
+.pc.hide{display:none}
+.pc .img{position:relative;aspect-ratio:4/3.2;overflow:hidden}
+.pc .img img{width:100%;height:100%;object-fit:cover}
+.pc:hover .img img{transform:scale(1.07);transition-delay:0s}
+.pc .img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%)}
+.badges{position:absolute;left:16px;top:16px;z-index:2;display:flex;gap:6px}
+.badges span{font-size:12px;font-weight:500;padding:5px 11px;background:rgba(18,18,18,.75);backdrop-filter:blur(8px)}
+.badges span:first-child{background:var(--grad);color:#141414}
+.pc .tx{display:block;padding:24px 24px 0}
+.pc .t{display:block;font:400 20px/1.2 var(--wide);font-stretch:115%;letter-spacing:-.01em;transition:color .4s}
+.pc:hover .t{color:var(--o1)}
+.pc .d{display:block;color:var(--mute);font-size:15px;margin-top:8px}
+:lang(ja) .pc .t{font-family:"Archivo","Noto Sans JP",sans-serif;letter-spacing:0}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--line)}
+.spec span{padding:14px 10px 18px 0;font-size:13px;color:var(--mute)}
+.spec span+span{padding-left:14px;border-left:1px solid var(--line)}
+.spec b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.pnote{font-size:12.5px;color:#77726b;margin-top:24px}
+@media(max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+
+/* serviços */
+.svc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px)}
+.list{border-top:1px solid var(--line);margin-top:44px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);outline:0;cursor:default;position:relative}
+.srow::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--grad);transition:width .8s var(--ease)}
+.srow.on::before{width:100%}
+.srow h3{font-size:clamp(20px,2vw,26px);transition:color .4s,transform .6s var(--ease)}
+.srow p{grid-column:1/-1;color:var(--mute);font-size:15px;max-width:52ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .6s}
+.srow .ar{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);transition:.5s var(--ease);color:var(--mute)}
+.srow.on h3{color:var(--o1);transform:translateX(10px)}
+.srow.on p{max-height:120px;opacity:1}
+.srow.on .ar{background:var(--grad);color:#141414;border-color:transparent}
+.srow .th{display:none}
+.stage{position:sticky;top:110px;height:min(78vh,740px);overflow:hidden;background:var(--k2)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transform:scale(1.1);transition:clip-path 1.2s var(--ease),transform 2s var(--ease)}
+.stage img.on{clip-path:inset(0);transform:scale(1);z-index:1}
+.stage img.was{clip-path:inset(0)}
+.stage::after{content:"";position:absolute;inset:18px;border:1px solid rgba(242,238,232,.35);pointer-events:none;z-index:2}
+@media(max-width:900px){.svc .wrap{grid-template-columns:1fr}.stage{display:none}.srow .th{display:block;grid-column:1/-1;aspect-ratio:16/9;overflow:hidden;margin-top:12px}.srow .th img{width:100%;height:100%;object-fit:cover}.srow p{max-height:none;opacity:1}}
+
+/* foto que se abre + compromisso */
+.expand{height:210vh;position:relative}
+.expand .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;padding:0 max(5vw,16px)}
+.expand .pic{position:absolute;inset:0;clip-path:inset(var(--i,18%) calc(var(--i,18%)*1.6));will-change:clip-path}
+.expand .pic img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.25 - var(--e,0)*.25))}
+.expand .pic::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,calc(.2 + var(--e,0)*.5))}
+.expand .txt{position:relative;text-align:center;opacity:var(--e,0);transform:translateY(calc((1 - var(--e,0))*40px))}
+.expand .lbl{justify-content:center}.expand .lbl::after{content:"";width:40px;height:1px;background:var(--grad)}
+.expand blockquote{margin:0 auto;max-width:22ch;font:200 clamp(30px,4.6vw,68px)/1.12 var(--wide);font-stretch:125%;letter-spacing:-.025em}
+.play{position:relative;width:84px;height:84px;border:1px solid rgba(242,238,232,.6);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;margin:40px auto 0;transition:background .5s,color .5s}
+.play:hover{background:var(--ink);color:#121212}
+.play svg{width:22px;height:22px;margin-left:4px}
+.play::after{content:"";position:absolute;inset:-10px;border:1px solid rgba(252,145,60,.6);animation:pulse 2.4s var(--soft) infinite}
+@keyframes pulse{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.pl{padding:clamp(34px,4vw,56px) clamp(20px,2.4vw,36px);position:relative;overflow:hidden;isolation:isolate}
+.pl+.pl{border-left:1px solid var(--line)}
+.pl::before{content:"";position:absolute;inset:0;background:var(--k2);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1}
+.pl:hover::before{transform:none}
+.pl i{display:block;width:30px;height:1px;background:var(--grad);margin-bottom:24px;transition:width .6s var(--ease)}
+.pl:hover i{width:80px}
+.pl h3{margin-bottom:10px}.pl p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pl:nth-child(3){border-left:0}.pl:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.pillars{grid-template-columns:1fr}.pl+.pl{border-left:0;border-top:1px solid var(--line)}}
+.lb{position:fixed;inset:0;z-index:180;background:rgba(8,8,8,.97);display:none;place-items:center;padding:70px 16px}
+.lb.open{display:grid}
+.lb img{max-height:78vh;width:auto;margin:0 auto;animation:lbin .8s var(--ease)}
+@keyframes lbin{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.lb p{text-align:center;margin-top:16px;color:#d6d1c9;font-size:14px}
+.lb button{position:absolute;width:52px;height:52px;border:1px solid rgba(242,238,232,.3);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
+.lb .cnt{position:absolute;top:32px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line)}
+.fillbar{position:absolute;left:0;top:7px;height:1px;width:0;background:var(--grad);box-shadow:0 0 14px var(--o2)}
+.st{position:relative;padding:44px 30px 0 0}
+.st::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;background:var(--k0);border:1px solid rgba(242,238,232,.4);transition:.5s;transform:rotate(45deg)}
+.st.lit::before{background:var(--o2);border-color:var(--o2);box-shadow:0 0 0 6px rgba(252,145,60,.15)}
+.st small{display:block;font-size:13px;color:var(--o1);margin-bottom:8px}
+.st p{color:var(--mute);margin-top:10px;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps::before,.fillbar{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}.fillbar{height:0}.st{padding:0 0 40px 46px}}
+
+/* dúvidas */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:400 19px var(--wide);font-stretch:112%}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);font:300 20px var(--sans);color:var(--o1);transition:.4s var(--ease)}
+details[open] summary::after{content:"–";border-color:var(--o2)}
+details p{padding:0 0 24px;color:var(--mute);max-width:62ch}
+@media(max-width:900px){.faq .wrap{grid-template-columns:1fr}}
+
+/* contato */
+.contact{background:var(--k1)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border:1px solid var(--line)}
+.cimg{position:relative;min-height:600px;overflow:hidden}
+.cimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,14,14,.94),rgba(14,14,14,.25) 60%)}
+.cinfo{position:absolute;z-index:2;left:clamp(24px,3vw,44px);right:clamp(24px,3vw,44px);bottom:clamp(24px,3vw,44px)}
+.cinfo h3{font-size:clamp(22px,2.2vw,28px);font-weight:300}
+.cinfo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:26px 0 0;font-size:15px}
+.cinfo dt{color:var(--mute)}.cinfo dd{margin:0;font-weight:500}
+.note{font-size:12px;color:#8a857e;margin-top:16px}
+#form{padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-content:start}
+#form h2{grid-column:1/-1;font-size:clamp(30px,3.2vw,46px)}
+#form>.lead{grid-column:1/-1;margin-top:-10px}
+#form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+#form .full2{grid-column:1/-1}
+#form input,#form select,#form textarea{font:400 16px var(--sans);padding:10px 0;border:0;border-bottom:1px solid rgba(242,238,232,.25);background:transparent;color:var(--ink);min-height:48px;width:100%;transition:border-color .4s}
+#form select option{background:#1c1c1c}
+#form textarea{min-height:92px;resize:vertical}
+#form input:focus,#form select:focus,#form textarea:focus{border-color:var(--o2);outline:0}
+#form .btn{justify-self:start}
+.ok{grid-column:1/-1;font-size:14px;padding:12px 16px;border-left:1px solid var(--o2);background:rgba(252,145,60,.07);color:#ffd0a6;display:none}
+@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}.cimg{min-height:460px}}
+@media(max-width:520px){#form{grid-template-columns:1fr}#form .btn{justify-self:stretch}}
+
+/* rodapé */
+footer{padding:90px max(5vw,16px) 28px;position:relative;isolation:isolate;overflow:hidden;border-top:1px solid var(--line)}
+footer::before{content:"";position:absolute;left:50%;bottom:-50%;width:80vw;height:70vh;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(252,145,60,.12),transparent 65%);z-index:-1}
+.fg{display:grid;grid-template-columns:1.3fr repeat(2,minmax(0,.7fr)) 1.2fr;gap:44px;align-items:start}
+.fg>div>img{width:130px}
+footer h4{margin:0 0 18px;font:500 15px var(--wide);font-stretch:112%}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .3s}footer ul a:hover{color:var(--o1)}
+.news{display:flex;border-bottom:1px solid rgba(242,238,232,.3);margin-top:16px}
+.news input{flex:1;border:0;background:transparent;color:var(--ink);font:400 15px var(--sans);min-height:50px}
+.news input:focus{outline:0}
+.news button{flex:none;background:none;border:0;color:var(--o1);font:500 15px var(--sans);cursor:pointer;padding:0 0 0 14px;min-height:50px}
+#nok{font-size:13px;color:var(--o1);margin-top:10px;min-height:20px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12.5px;color:#7a756e;border-top:1px solid var(--line);padding-top:24px;margin-top:70px}
+.copy a{color:var(--o1);text-decoration:none}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child,.fg>div:last-child{grid-column:1/-1}}
+.top-btn{position:fixed;right:22px;bottom:22px;z-index:75;width:50px;height:50px;border:1px solid var(--line);background:rgba(15,15,15,.8);backdrop-filter:blur(10px);color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s,background .4s}
+.top-btn.on{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--o2);color:#121212}
+
+/* japonês */
+main{transition:opacity .35s}body.swap main{opacity:0}
+:lang(ja) body,:lang(ja) .btn,:lang(ja) .lbl,:lang(ja) select,:lang(ja) input,:lang(ja) textarea,:lang(ja) button{font-family:"Manrope","Noto Sans JP",system-ui,sans-serif}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) summary,:lang(ja) blockquote,:lang(ja) .facts b,:lang(ja) footer h4{font-family:"Archivo","Noto Sans JP",system-ui,sans-serif;letter-spacing:0;line-height:1.3}
+:lang(ja) h2{font-size:clamp(28px,3.8vw,54px);line-break:strict}:lang(ja) h2 b,:lang(ja) blockquote b{display:inline-block}
+:lang(ja) .hero h1{font-size:clamp(34px,7vw,112px);line-height:1.15}
+:lang(ja) .expand blockquote{font-size:clamp(26px,3.6vw,52px);font-weight:300}
+@media(max-width:980px){:lang(ja) #nav a{font-family:"Noto Sans JP",sans-serif;font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}.js .wipe{clip-path:none}.js .wipe img{transform:none}}
+.lang{display:none!important}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><i></i><i></i><img src="img/rm-logo.png" alt=""></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true" data-t="cur">Ver</div>
+
+<header id="hdr">
+<div class="bar">
+<a class="logo" href="#inicio" data-ta="a_logo" aria-label="RM Reform, início"><img src="img/rm-logo.png" alt="RM Reform"></a>
+<nav id="nav"><a href="#sobre" data-t="n_sobre">Ateliê</a><a href="#projetos" data-t="n_proj">Projetos</a><a href="#servicos" data-t="n_svc">Serviços</a><a href="#processo" data-t="n_proc">Processo</a><a href="#contato" data-t="n_cont">Contato</a></nav>
+<div class="lang" role="group" aria-label="Idioma / 言語"><button type="button" data-lang="pt" lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button></div>
+<button class="menu" id="menu" data-ta="a_menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+<a class="btn" href="#contato"><em data-t="cta">Agendar consulta</em> <span>→</span></a>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio" data-ta="a_hero" aria-label="Apresentação">
+<div class="slides" id="slides"></div>
+<div class="wrap" style="width:100%">
+<span class="lbl rv" data-t="h_kick">Reformas residenciais e corporativas de alto padrão</span>
+<h1 id="h1"></h1>
+<div class="hrow">
+<p class="rv" data-t="h_sub">Projeto, materiais nobres e execução impecável — uma única equipe, do esboço à entrega das chaves.</p>
+<div class="hctl rv"><span class="hcount" id="hcount"></span><div class="harr"><button id="hprev" data-ta="a_prev" aria-label="Imagem anterior">←</button><button id="hnext" data-ta="a_next" aria-label="Próxima imagem">→</button></div></div>
+</div>
+<form class="finder rv" id="finder" data-ta="a_finder" aria-label="Começar um projeto">
+<div class="ftabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-k="res" data-t="k_res">Residencial</button><button type="button" role="tab" aria-selected="false" data-k="cor" data-t="k_cor">Corporativo</button></div>
+<div class="fgrid">
+<label><span data-t="q_amb">Ambiente</span><select id="q-amb"></select></label>
+<label><span data-t="q_area">Área aproximada</span><select id="q-area"></select></label>
+<label><span data-t="q_est">Estilo desejado</span><select id="q-est"></select></label>
+<button class="btn solid" type="submit"><em data-t="q_go">Iniciar projeto</em> <span>→</span></button>
+</div>
+</form>
+</div>
+<span class="hbar" id="hbar"></span>
+</section>
+
+<section class="band intro" id="sobre">
+<div class="wrap">
+<div class="duo">
+<figure class="a wipe"><img src="img/home-office.jpg" alt="" loading="lazy"></figure>
+<figure class="b wipe" style="--d:.25s"><img src="img/lavabo.jpg" alt="" loading="lazy"></figure>
+</div>
+<div>
+<span class="lbl" data-t="i_lbl">O ateliê</span>
+<h2 class="fill" data-th="i_t">Cada ambiente pensado <b>como peça única.</b></h2>
+<p class="lead rv" style="margin-top:26px" data-t="i_p"></p>
+<div class="facts rv" id="facts"></div>
+<div style="margin-top:44px"><a class="btn" href="#projetos"><em data-t="i_btn">Ver a coleção</em> <span>→</span></a></div>
+</div>
+</div>
+</section>
+
+<section class="band col" id="projetos">
+<div class="wrap">
+<div class="chead">
+<div><span class="lbl" data-t="c_lbl">Projetos selecionados</span><h2 class="fill" data-th="c_t">A coleção <b>RM Reform.</b></h2></div>
+<div class="filters" id="filters" role="group" data-ta="a_filter" aria-label="Filtrar projetos"></div>
+</div>
+<div class="cards" id="cards"></div>
+<p class="pnote" data-t="c_note"></p>
+</div>
+</section>
+
+<section class="band svc" id="servicos">
+<div class="wrap">
+<div>
+<span class="lbl" data-t="n_svc">Serviços</span>
+<h2 class="fill" data-th="s_t">Do primeiro traço <b>ao último acabamento.</b></h2>
+<div class="list" id="list"></div>
+</div>
+<div class="stage" id="stage" aria-hidden="true"></div>
+</div>
+</section>
+
+<section class="expand" id="exp" data-ta="a_comp" aria-label="Nosso compromisso">
+<div class="stick">
+<div class="pic"><img src="img/escritorio-cafe.jpg" alt="" loading="lazy"></div>
+<div class="txt">
+<span class="lbl" data-t="e_lbl">Nosso compromisso</span>
+<blockquote data-th="e_q">Luxo é quando <b>nada sai do lugar</b> — nem o prazo, nem o orçamento.</blockquote>
+<button class="play" id="play" data-ta="a_play" aria-label="Abrir tour pelos projetos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></button>
+</div>
+</div>
+</section>
+<div class="pillars" id="pillars"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" data-ta="a_tour" aria-label="Tour pelos projetos">
+<span class="cnt" id="lbc"></span>
+<button class="x" id="lbx" data-ta="a_close" aria-label="Fechar">✕</button>
+<button class="pv" id="lbp" data-ta="a_prev2" aria-label="Anterior">←</button>
+<figure style="margin:0"><img id="lbi" src="" alt=""><p id="lbt"></p></figure>
+<button class="nx" id="lbn" data-ta="a_next2" aria-label="Próximo">→</button>
+</div>
+
+<section class="band" id="processo">
+<div class="wrap">
+<span class="lbl" data-t="p_lbl">Como trabalhamos</span>
+<h2 class="fill" style="max-width:18ch" data-th="p_t">Um processo <b>sem surpresas.</b></h2>
+<div class="steps" id="steps"><span class="fillbar" id="fillbar"></span></div>
+</div>
+</section>
+
+<section class="band faq" id="faq" style="padding-top:0">
+<div class="wrap">
+<div>
+<span class="lbl" data-t="f_lbl">Dúvidas frequentes</span>
+<h2 class="fill" data-th="f_t">Antes de <b>começarmos.</b></h2>
+<p class="lead" style="margin-top:22px" data-t="f_p"></p>
+</div>
+<div id="faqs"></div>
+</div>
+</section>
+
+<section class="band contact" id="contato">
+<div class="wrap">
+<div class="cimg wipe">
+<img src="img/recepcao.jpg" alt="" loading="lazy">
+<div class="cinfo">
+<span class="lbl" data-t="ct_lbl">Atendimento</span>
+<h3 data-th="ct_h">Uma conversa sem compromisso <b>é o primeiro passo.</b></h3>
+<dl><dt data-t="ct_tel">Telefone</dt><dd>000-0000-0000</dd><dt data-t="ct_mail">E-mail</dt><dd>contato@exemplo.com</dd><dt data-t="ct_hr">Horário</dt><dd data-t="ct_hrv"></dd></dl>
+<p class="note" data-t="ct_note"></p>
+</div>
+</div>
+<form id="form" novalidate>
+<h2 data-th="fm_t">Agende sua <b>consulta.</b></h2>
+<p class="lead" data-t="fm_p"></p>
+<label><span data-t="fm_nome">Nome</span><input id="f-nome" required autocomplete="name"></label>
+<label><span data-t="fm_tel">Telefone</span><input id="f-tel" type="tel" required autocomplete="tel"></label>
+<label class="full2"><span data-t="fm_mail">E-mail</span><input id="f-mail" type="email" autocomplete="email"></label>
+<label class="full2"><span data-t="fm_tipo">Tipo de projeto</span><select id="f-tipo"></select></label>
+<label class="full2"><span data-t="fm_msg">Sobre o projeto</span><textarea id="f-msg"></textarea></label>
+<button class="btn solid" type="submit"><em data-t="fm_send">Enviar pedido</em> <span>→</span></button>
+<p class="ok" id="ok" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="fg">
+<div><img src="img/rm-logo.png" alt="RM Reform"><p style="color:var(--mute);margin-top:22px;max-width:34ch;font-size:15px" data-t="ft_p"></p></div>
+<div><h4 data-t="n_sobre">Ateliê</h4><ul><li><a href="#sobre" data-t="n_sobre">Ateliê</a></li><li><a href="#projetos" data-t="n_proj">Projetos</a></li><li><a href="#processo" data-t="n_proc">Processo</a></li><li><a href="#faq" data-t="n_faq">Dúvidas</a></li></ul></div>
+<div><h4 data-t="n_svc">Serviços</h4><ul id="fsvc"></ul></div>
+<div><h4 data-t="ft_news">Inspirações por e-mail</h4><p style="color:var(--mute);font-size:15px" data-t="ft_newsp"></p>
+<form class="news" id="news" novalidate><input type="email" id="n-mail" data-tp="ft_ph" data-ta="ft_ph" placeholder="Seu e-mail" aria-label="Seu e-mail"><button type="submit" data-t="ft_sub">Assinar →</button></form>
+<p id="nok" role="status"></p></div>
+</div>
+<div class="copy"><span data-t="ft_copy">© 2026 RM Reform. Todos os direitos reservados.</span><a href="#inicio" data-t="ft_top">Voltar ao topo ↑</a></div>
+</div>
+</footer>
+<button class="top-btn" id="topb" data-ta="a_top" aria-label="Voltar ao topo">↑</button>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
+const IMG={pl:'img/pergolado-lareira.jpg',re:'img/recepcao.jpg',ea:'img/escritorio-aberto.jpg',pv:'img/pergolado-varanda.jpg',ec:'img/escritorio-cafe.jpg',lv:'img/lavabo.jpg',ho:'img/home-office.jpg'};
+
+/* ===== textos PT / JA ===== */
+const T={
+pt:{
+title:'RM Reform — Reformas sob medida',cur:'Ver',cta:'Agendar consulta',
+n_sobre:'Ateliê',n_proj:'Projetos',n_svc:'Serviços',n_proc:'Processo',n_faq:'Dúvidas',n_cont:'Contato',
+h_kick:'Reformas residenciais e corporativas de alto padrão',h1:['Espaços','sob medida.'],
+h_sub:'Projeto, materiais nobres e execução impecável — uma única equipe, do esboço à entrega das chaves.',
+k_res:'Residencial',k_cor:'Corporativo',q_amb:'Ambiente',q_area:'Área aproximada',q_est:'Estilo desejado',q_go:'Iniciar projeto',q_style:'estilo',
+amb:{res:['Reforma completa','Cozinha','Banheiro ou lavabo','Sala e quartos','Home office','Varanda e pergolado'],cor:['Escritório completo','Recepção','Área de convivência','Salas de reunião','Fachada']},
+area:['Até 20 m²','20 a 60 m²','60 a 150 m²','Acima de 150 m²'],est:['Contemporâneo','Minimalista','Natural / madeira','Industrial','Ainda não sei'],
+i_lbl:'O ateliê',i_t:'Cada ambiente pensado <b>como peça única.</b>',
+i_p:'Projeto de interiores e obra em um só lugar. Escolhemos com você cada revestimento, cada luz e cada encaixe — e acompanhamos a execução de perto.',
+facts:[['Projeto 3D','antes da primeira demolição'],['Curadoria','de materiais e acabamentos'],['Garantia','do serviço por escrito']],i_btn:'Ver a coleção',
+c_lbl:'Projetos selecionados',c_t:'A coleção <b>RM Reform.</b>',done:'Entregue',
+f:{all:'Todos',res:'Residencial',cor:'Corporativo',ext:'Áreas externas'},spec:['Ambiente','Estilo','Materiais'],
+p:{pv:['Varanda mediterrânea','Pergolado em madeira clara integrado à sala, com jardim e piso de pedra.','Área externa','Natural','Madeira e pedra'],
+ea:['Escritório aberto','Estações de trabalho, forro com luz linear e salas em vidro piso-teto.','Escritório','Contemporâneo','Vidro e aço'],
+pl:['Lounge com lareira','Pergolado em ripas, sofá modular e lareira a gás para noites ao ar livre.','Jardim','Natural','Madeira tratada'],
+re:['Recepção executiva','Painel amadeirado escuro, prateleira suspensa e iluminação indireta.','Recepção','Minimalista','Painel amadeirado'],
+lv:['Lavabo','Parede cinza de destaque, nicho em madeira e pendente de luz quente.','Lavabo','Minimalista','Pintura e madeira'],
+ec:['Área de convivência','Parede em mosaico de madeira, mesas compartilhadas e jardineira central.','Copa / café','Natural','Madeira e verde'],
+ho:['Home office','Parede texturizada, iluminação de leitura e mobiliário sob medida.','Escritório em casa','Contemporâneo','Papel texturizado']},
+c_note:'Fichas descritivas — complete com local, área e prazo reais de cada obra.',
+s_t:'Do primeiro traço <b>ao último acabamento.</b>',
+svc:[['Reforma residencial','Casas e apartamentos reformados por completo: demolição, instalações, revestimentos e acabamento.'],['Áreas externas e pergolados','Varandas, decks e pergolados em madeira para viver o lado de fora da casa.'],['Escritórios corporativos','Layouts abertos, divisórias de vidro, forro, iluminação e cabeamento para equipes inteiras.'],['Espaços de convivência','Copas, cafés e áreas de descanso que elevam o dia a dia da empresa.'],['Recepções e fachadas','A primeira impressão da sua marca: painéis, letreiros, luz e balcões sob medida.'],['Banheiros e lavabos','Impermeabilização, louças, metais e paredes de destaque em espaços compactos.'],['Home office','Paredes texturizadas, marcenaria e iluminação para trabalhar bem em casa.']],
+e_lbl:'Nosso compromisso',e_q:'Luxo é quando <b>nada sai do lugar</b> — nem o prazo, nem o orçamento.',
+pil:[['Preço fechado','O valor do orçamento é o valor da obra. Mudanças só com a sua aprovação.'],['Prazo cumprido','Cronograma definido antes de começar e acompanhado semana a semana.'],['Obra impecável','Proteção de móveis e pisos, organização diária e descarte correto.'],['Um responsável','Uma única pessoa conduz o seu projeto do início ao fim.']],
+p_lbl:'Como trabalhamos',p_t:'Um processo <b>sem surpresas.</b>',step:'Etapa',
+steps:[['Consulta e visita','Entendemos o seu estilo, medimos o espaço e avaliamos o que existe.'],['Projeto e orçamento','Projeto 3D, curadoria de materiais e orçamento detalhado por etapa.'],['Execução','Equipe dedicada, cronograma semanal e relatórios por foto.'],['Entrega','Vistoria final com você, limpeza completa e garantia por escrito.']],
+f_lbl:'Dúvidas frequentes',f_t:'Antes de <b>começarmos.</b>',f_p:'Não encontrou a sua pergunta? Fale diretamente com a nossa equipe.',
+faq:[['A visita técnica é cobrada?','Defina aqui a política da RM Reform — por exemplo, visita gratuita na região de atendimento.'],['Vocês fazem o projeto de interiores?','Sim. Desenvolvemos o projeto, apresentamos em 3D e cuidamos da escolha dos materiais junto com você.'],['Quanto tempo leva uma reforma?','Depende do escopo. Um lavabo pode levar poucos dias; um escritório completo, algumas semanas ou meses. O prazo exato vem no orçamento.'],['Vocês atendem empresas?','Sim. Reformamos escritórios, recepções e áreas comuns, com cronograma pensado para não parar a sua operação.'],['Como funciona o pagamento?','Normalmente em parcelas vinculadas às etapas concluídas. As condições ficam registradas no contrato.']],
+ct_lbl:'Atendimento',ct_h:'Uma conversa sem compromisso <b>é o primeiro passo.</b>',ct_tel:'Telefone',ct_mail:'E-mail',ct_hr:'Horário',ct_hrv:'Seg. a sáb. · 8h às 18h',ct_note:'Site de exemplo: as informações são fictícias.',
+fm_t:'Agende sua <b>consulta.</b>',fm_p:'Conte sobre o espaço. Retornamos para marcar uma visita técnica.',fm_nome:'Nome',fm_tel:'Telefone',fm_mail:'E-mail',fm_tipo:'Tipo de projeto',fm_msg:'Sobre o projeto',fm_ph:'Ex.: reforma completa do escritório, cerca de 120 m², estilo natural',fm_send:'Enviar pedido',sel:'Selecione…',other:'Outro',
+fm_err:'Preencha nome e telefone para continuar.',fm_ok:n=>`Obrigado, ${n}! (Prévia: este formulário ainda não está ligado a um e-mail — nada foi enviado.)`,
+ft_p:'Reformas residenciais e corporativas de alto padrão, com projeto, curadoria de materiais e execução sob um só responsável.',ft_news:'Inspirações por e-mail',ft_newsp:'Projetos recentes e ideias de materiais, uma vez por mês.',ft_ph:'Seu e-mail',ft_sub:'Assinar →',ft_nok:'Prévia: inscrição ainda não conectada a um serviço de e-mail.',ft_nerr:'Digite um e-mail válido.',ft_copy:'© 2026 RM Reform. Todos os direitos reservados.',ft_top:'Voltar ao topo ↑',
+n:{pv:'Varanda com pergolado',re:'Recepção executiva',pl:'Lounge com lareira',ea:'Escritório aberto',ec:'Área de convivência',lv:'Lavabo',ho:'Home office'},
+a_logo:'RM Reform, início',a_menu:'Abrir menu',a_hero:'Apresentação',a_prev:'Imagem anterior',a_next:'Próxima imagem',a_finder:'Começar um projeto',a_filter:'Filtrar projetos',a_comp:'Nosso compromisso',a_tour:'Tour pelos projetos',a_play:'Abrir tour pelos projetos',a_close:'Fechar',a_prev2:'Anterior',a_next2:'Próximo',a_top:'Voltar ao topo',a_see:'ver fotos'
+},
+ja:{
+title:'RM Reform — オーダーメイドのリフォーム',cur:'見る',cta:'ご相談予約',
+n_sobre:'アトリエ',n_proj:'施工事例',n_svc:'サービス',n_proc:'ご依頼の流れ',n_faq:'よくある質問',n_cont:'お問い合わせ',
+h_kick:'上質な住宅・オフィスのリフォーム',h1:['空間を、','オーダーメイドで。'],
+h_sub:'設計、上質な素材、確かな施工。構想から鍵のお引き渡しまで、ひとつのチームで。',
+k_res:'住宅',k_cor:'法人',q_amb:'空間',q_area:'おおよその広さ',q_est:'ご希望のスタイル',q_go:'相談を始める',q_style:'スタイル',
+amb:{res:['フルリフォーム','キッチン','浴室・化粧室','リビング・寝室','ホームオフィス','テラス・パーゴラ'],cor:['オフィス全体','受付','交流スペース','会議室','ファサード']},
+area:['20㎡まで','20〜60㎡','60〜150㎡','150㎡以上'],est:['コンテンポラリー','ミニマル','ナチュラル・木目','インダストリアル','未定'],
+i_lbl:'アトリエ',i_t:'ひとつひとつの空間を、<b>一点ものとして。</b>',
+i_p:'インテリア設計と施工をワンストップで。素材、照明、納まりまで一緒に選び、施工も細部まで見届けます。',
+facts:[['3Dデザイン','解体前に完成イメージを'],['素材セレクト','仕上げ材まで厳選'],['保証','書面でお約束']],i_btn:'施工事例を見る',
+c_lbl:'厳選施工事例',c_t:'RM Reform<b>コレクション。</b>',done:'完成',
+f:{all:'すべて',res:'住宅',cor:'法人',ext:'屋外'},spec:['空間','スタイル','素材'],
+p:{pv:['地中海風テラス','明るい木のパーゴラがリビングとつながる、庭と石張りのテラス。','屋外','ナチュラル','木材・石'],
+ea:['オープンオフィス','ワークステーション、ライン照明の天井、床から天井までのガラス会議室。','オフィス','コンテンポラリー','ガラス・スチール'],
+pl:['暖炉のあるラウンジ','ルーバーのパーゴラ、モジュールソファ、ガス暖炉で夜も屋外で。','庭','ナチュラル','防腐処理木材'],
+re:['エグゼクティブ受付','ダークウッドの壁面パネル、フロートシェルフ、間接照明。','受付','ミニマル','木目パネル'],
+lv:['化粧室','グレーのアクセントウォール、木の棚、温かなペンダントライト。','化粧室','ミニマル','塗装・木材'],
+ec:['交流スペース','木のモザイク壁、共有テーブル、中央のプランター。','カフェスペース','ナチュラル','木材・グリーン'],
+ho:['ホームオフィス','織物調の壁紙、読書灯、造作家具。','在宅ワーク','コンテンポラリー','織物調壁紙']},
+c_note:'説明は仮のものです。実際の所在地・面積・工期をご記入ください。',
+s_t:'最初の線から、<b>最後の仕上げまで。</b>',
+svc:[['住宅リフォーム','戸建て・マンションのフルリフォーム。解体から設備、内装仕上げまで。'],['屋外・パーゴラ','テラス、ウッドデッキ、木製パーゴラで、外の時間をもっと豊かに。'],['オフィス','オープンレイアウト、ガラス間仕切り、天井、照明、配線まで。'],['交流スペース','毎日の働き方を高めるカフェ、休憩スペース。'],['受付・ファサード','ブランドの第一印象を。壁面パネル、サイン、照明、造作カウンター。'],['浴室・化粧室','防水、衛生陶器、水栓、アクセントウォールまで。'],['ホームオフィス','壁材、造作家具、照明で、自宅でも快適に働ける空間に。']],
+e_lbl:'私たちの約束',e_q:'本当の上質とは、<b>何ひとつ狂わないこと。</b>工期も、予算も。',
+pil:[['確定価格','お見積り金額がそのまま工事金額。変更はお客様の承認のみ。'],['工期厳守','着工前に工程を確定し、毎週進捗を確認。'],['美しい現場','家具・床の養生、毎日の整理整頓、適切な廃材処理。'],['専任担当','ひとりの担当者が最初から最後まで。']],
+p_lbl:'ご依頼の流れ',p_t:'安心の<b>4ステップ。</b>',step:'ステップ',
+steps:[['ご相談・現地調査','ご希望をお伺いし、採寸と現状の確認を行います。'],['設計・お見積り','3Dデザイン、素材選び、工程ごとの詳細なお見積り。'],['施工','専任チーム、週ごとの工程管理、写真での進捗報告。'],['お引き渡し','立ち会い検査、清掃、書面による保証。']],
+f_lbl:'よくあるご質問',f_t:'ご依頼の<b>前に。</b>',f_p:'解決しない場合は、お気軽にお問い合わせください。',
+faq:[['現地調査は有料ですか？','RM Reformの方針をここに記入してください（例：対応エリア内は無料）。'],['インテリア設計もお願いできますか？','はい。設計から3Dでのご提案、素材選びまでご一緒します。'],['工期はどのくらいですか？','内容によります。化粧室なら数日、オフィス全体なら数週間〜数か月。正確な工期はお見積りでご案内します。'],['法人の依頼も可能ですか？','はい。オフィス、受付、共用部を、業務を止めない工程で施工します。'],['お支払い方法は？','通常は工程の完了に合わせた分割払いです。条件は契約書に明記します。']],
+ct_lbl:'ご相談窓口',ct_h:'まずはお気軽に、<b>ご相談ください。</b>',ct_tel:'電話',ct_mail:'メール',ct_hr:'営業時間',ct_hrv:'月〜土 · 8:00–18:00',ct_note:'サンプルサイトのため、掲載している情報は架空です。',
+fm_t:'ご相談の<b>ご予約。</b>',fm_p:'空間についてお聞かせください。現地調査の日程をご連絡します。',fm_nome:'お名前',fm_tel:'電話番号',fm_mail:'メール',fm_tipo:'ご依頼内容',fm_msg:'ご相談内容',fm_ph:'例：オフィスのフルリフォーム、約120㎡、ナチュラルスタイル',fm_send:'送信する',sel:'選択してください…',other:'その他',
+fm_err:'お名前と電話番号を入力してください。',fm_ok:n=>`${n}様、ありがとうございます。（プレビュー：フォームは未接続のため、送信されていません。）`,
+ft_p:'上質な住宅・オフィスのリフォーム。設計、素材選び、施工をひとりの担当者が。',ft_news:'メールでインスピレーションを',ft_newsp:'最新の施工事例と素材のアイデアを月に一度お届けします。',ft_ph:'メールアドレス',ft_sub:'登録 →',ft_nok:'プレビュー：メール配信サービスは未接続です。',ft_nerr:'有効なメールアドレスを入力してください。',ft_copy:'© 2026 RM Reform. All rights reserved.',ft_top:'トップへ ↑',
+n:{pv:'パーゴラのあるテラス',re:'エグゼクティブ受付',pl:'暖炉のあるラウンジ',ea:'オープンオフィス',ec:'交流スペース',lv:'化粧室',ho:'ホームオフィス'},
+a_logo:'RM Reform、トップへ',a_menu:'メニューを開く',a_hero:'メインビジュアル',a_prev:'前の画像',a_next:'次の画像',a_finder:'ご相談を始める',a_filter:'施工事例を絞り込む',a_comp:'私たちの約束',a_tour:'施工事例ツアー',a_play:'施工事例ツアーを開く',a_close:'閉じる',a_prev2:'前へ',a_next2:'次へ',a_top:'トップへ戻る',a_see:'写真を見る'
+}};
+let L='pt',D=T.pt;
+
+/* ===== estrutura (montada uma vez) ===== */
+const hs=['pv','re','pl','ea'];
+$('#slides').innerHTML=hs.map((k,i)=>`<div class="slide${i?'':' on'}"><img src="${IMG[k]}" alt=""${i?' loading="lazy"':' fetchpriority="high"'}></div>`).join('');
+$('#facts').innerHTML=[0,1,2].map(i=>`<div style="--d:${i*.15}s"><b></b><span></span></div>`).join('');
+const proj=[['pv','res'],['ea','cor'],['pl','ext'],['re','cor'],['lv','res'],['ec','cor'],['ho','res']];
+$('#cards').innerHTML=proj.map((p,i)=>`<button type="button" class="pc rv" data-k="${p[0]}" data-c="${p[1]}" style="--d:${(i%3)*.12}s"><span class="img wipe" style="display:block;--d:${(i%3)*.12}s"><img src="${IMG[p[0]]}" alt="" loading="lazy"><span class="badges"><span data-cat></span><span data-done></span></span></span><span class="tx"><strong class="t"></strong><span class="d"></span><span class="spec"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></span></span></button>`).join('');
+$$('.spec i').forEach(i=>i.style.fontStyle='normal');
+$('#filters').innerHTML=['all','res','cor','ext'].map((k,i)=>`<button type="button" data-f="${k}" aria-pressed="${!i}"></button>`).join('');
+const svcK=['pv','pl','ea','ec','re','lv','ho'];
+$('#list').innerHTML=svcK.map((k,i)=>`<div class="srow${i?'':' on'}" tabindex="0"><h3></h3><span class="ar" aria-hidden="true">→</span><p></p><div class="th"><img src="${IMG[k]}" alt="" loading="lazy"></div></div>`).join('');
+$('#stage').innerHTML=svcK.map((k,i)=>`<img src="${IMG[k]}" alt="" class="${i?'':'on'}" loading="lazy">`).join('');
+$('#fsvc').innerHTML=[0,1,2,3].map(()=>`<li><a href="#servicos"></a></li>`).join('');
+$('#pillars').innerHTML=[0,1,2,3].map(i=>`<div class="pl rv" style="--d:${i*.1}s"><i></i><h3></h3><p></p></div>`).join('');
+$('#steps').insertAdjacentHTML('beforeend',[0,1,2,3].map(()=>`<div class="st"><small></small><h3></h3><p></p></div>`).join(''));
+$('#faqs').innerHTML=[0,1,2,3,4].map(i=>`<details${i?'':' open'}><summary></summary><p></p></details>`).join('');
+
+/* título letra a letra */
+const h1=$('#h1'),hero=$('#inicio');
+const buildH1=()=>{
+const [a,b]=D.h1;h1.setAttribute('aria-label',a+' '+b);h1.innerHTML='';let n=0;
+const part=(txt,cls)=>{const box=document.createElement('span');if(cls)box.className=cls;
+const units=L==='ja'?[...txt].reduce((r,c)=>{if(/[、。，．！？]/.test(c)&&r.length)r[r.length-1]+=c;else r.push(c);return r},[]):txt.split(/(\s+)/);
+units.forEach(u=>{if(!u)return;if(/^\s+$/.test(u)){box.append(u);return}const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');[...u].forEach(c=>{const s=document.createElement('span');s.className='c';s.textContent=c;s.style.transitionDelay=(n++*(L==='ja'?.06:.035))+'s';w.append(s)});box.append(w)});return box};
+h1.append(part(a),document.createElement('br'),part(b,'bold'));
+};
+
+/* painel */
+let kind='res';
+const opts=(sel,arr)=>{const i=sel.selectedIndex;sel.innerHTML=arr.map(t=>`<option>${t}</option>`).join('');sel.selectedIndex=Math.max(0,Math.min(i,arr.length-1))};
+const fillFinder=()=>{opts($('#q-amb'),D.amb[kind]);opts($('#q-area'),D.area);opts($('#q-est'),D.est)};
+$$('.ftabs button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;$$('.ftabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#q-amb').selectedIndex=0;fillFinder()}));
+
+/* aplicar idioma */
+const hcount=$('#hcount'),lbi=$('#lbi');let cur=0,li=0;
+const tour=['pv','pl','ea','re','ec','lv','ho'];
+const apply=(lang,first)=>{
+L=T[lang]?lang:'pt';D=T[L];
+document.documentElement.lang=L==='ja'?'ja':'pt-BR';document.title=D.title;
+$$('[data-t]').forEach(el=>{el.textContent=D[el.dataset.t]});
+$$('[data-th]').forEach(el=>{el.innerHTML=D[el.dataset.th]});
+$$('[data-ta]').forEach(el=>el.setAttribute('aria-label',D[el.dataset.ta]));
+$$('[data-tp]').forEach(el=>el.setAttribute('placeholder',D[el.dataset.tp]));
+$('#f-msg').placeholder=D.fm_ph;
+$$('#facts div').forEach((d,i)=>{d.querySelector('b').textContent=D.facts[i][0];d.querySelector('span').textContent=D.facts[i][1]});
+$$('.pc').forEach(c=>{const d=D.p[c.dataset.k];c.querySelector('[data-cat]').textContent=D.f[c.dataset.c];c.querySelector('[data-done]').textContent=D.done;c.querySelector('.t').textContent=d[0];c.querySelector('.d').textContent=d[1];c.querySelectorAll('.spec>span').forEach((s,j)=>{s.querySelector('i').textContent=D.spec[j];s.querySelector('b').textContent=d[j+2]});c.setAttribute('aria-label',`${d[0]} — ${D.a_see}`)});
+$$('#filters button').forEach(b=>b.textContent=D.f[b.dataset.f]);
+$$('.srow').forEach((r,i)=>{r.querySelector('h3').textContent=D.svc[i][0];r.querySelector('p').textContent=D.svc[i][1]});
+$$('#fsvc a').forEach((a,i)=>a.textContent=D.svc[i][0]);
+$$('.pl').forEach((p,i)=>{p.querySelector('h3').textContent=D.pil[i][0];p.querySelector('p').textContent=D.pil[i][1]});
+$$('.st').forEach((s,i)=>{s.querySelector('small').textContent=`${D.step} ${i+1}`;s.querySelector('h3').textContent=D.steps[i][0];s.querySelector('p').textContent=D.steps[i][1]});
+$$('#faqs details').forEach((d,i)=>{d.querySelector('summary').textContent=D.faq[i][0];d.querySelector('p').textContent=D.faq[i][1]});
+opts($('#f-tipo'),[D.sel,...D.svc.map(s=>s[0]),D.other]);$('#f-tipo').options[0].value='';
+fillFinder();
+hcount.innerHTML=`<b>${D.n[hs[cur]]}</b>`;
+if($('#lb').classList.contains('open')){const k=tour[li];$('#lbt').textContent=D.n[k];lbi.alt=D.n[k]}
+$('#ok').style.display='none';$('#nok').textContent='';
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+buildH1();
+if(!first&&hero.classList.contains('go')){hero.classList.remove('go');void h1.offsetWidth;requestAnimationFrame(()=>hero.classList.add('go'))}
+try{localStorage.setItem('rm-lang',L)}catch(e){}
+if(!first)onScroll();
+};
+let saved=null;try{saved=localStorage.getItem('rm-lang')}catch(e){}
+const fromHash=location.hash==='#ja'?'ja':location.hash==='#pt'?'pt':null;
+const startLang=(new URLSearchParams(location.search).get('l')==='pt')?'pt':'ja';
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===L)return;document.body.classList.add('swap');setTimeout(()=>{apply(b.dataset.lang);document.body.classList.remove('swap')},reduce?0:300)}));
+
+/* intro */
+const loader=$('#loader');let started=false;
+const start=()=>{if(started)return;started=true;loader.classList.add('done');setTimeout(()=>{hero.classList.add('go');$$('.hero .rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),500+i*150))},reduce?0:500);setTimeout(()=>loader.classList.add('gone'),1600)};
+if(document.readyState==='complete')setTimeout(start,reduce?0:900);else addEventListener('load',()=>setTimeout(start,reduce?0:600));
+setTimeout(start,2600);
+
+/* hero */
+const slides=$$('.slide'),hbar=$('#hbar');let timer;
+const go=n=>{const prev=cur;cur=(n+hs.length)%hs.length;slides.forEach((s,i)=>{s.classList.toggle('prev',i===prev&&prev!==cur);s.classList.toggle('on',i===cur)});hcount.innerHTML=`<b>${D.n[hs[cur]]}</b>`;hbar.classList.remove('run');void hbar.offsetWidth;if(!reduce){hbar.classList.add('run');clearTimeout(timer);timer=setTimeout(()=>go(cur+1),7000)}};
+$('#hprev').addEventListener('click',()=>go(cur-1));$('#hnext').addEventListener('click',()=>go(cur+1));
+const sl=$('#slides');
+if(fine&&!reduce)hero.addEventListener('mousemove',e=>{sl.style.transform=`translate(${(e.clientX/innerWidth-.5)*-22}px,${(e.clientY/innerHeight-.5)*-16}px)`});
+
+/* coleção: filtros */
+$$('#filters button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.pc').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.c!==f))}));
+
+/* serviços: vitrine */
+const rows=$$('.srow'),simgs=$$('#stage img');let sCur=0;
+const pick=i=>{if(i===sCur)return;simgs.forEach((m,j)=>{m.classList.toggle('was',j===sCur);m.classList.toggle('on',j===i)});rows.forEach((r,j)=>r.classList.toggle('on',j===i));sCur=i};
+rows.forEach((r,i)=>['mouseenter','focus','click'].forEach(ev=>r.addEventListener(ev,()=>pick(i))));
+
+/* tour */
+const lb=$('#lb');let lastF=null;
+const showLb=i=>{li=(i+tour.length)%tour.length;const k=tour[li];lbi.src=IMG[k];lbi.alt=D.n[k];$('#lbt').textContent=D.n[k];$('#lbc').textContent=`${li+1} / ${tour.length}`;lbi.style.animation='none';void lbi.offsetWidth;lbi.style.animation=''};
+const openLb=i=>{lastF=document.activeElement;showLb(i);lb.classList.add('open');document.body.style.overflow='hidden';$('#lbx').focus()};
+const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow='';lastF&&lastF.focus()};
+$('#play').addEventListener('click',()=>openLb(0));
+$$('.pc').forEach(c=>c.addEventListener('click',()=>openLb(tour.indexOf(c.dataset.k))));
+$('#lbx').addEventListener('click',closeLb);$('#lbp').addEventListener('click',()=>showLb(li-1));$('#lbn').addEventListener('click',()=>showLb(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')showLb(li+1);if(e.key==='ArrowLeft')showLb(li-1)});
+
+/* painel → formulário */
+$('#finder').addEventListener('submit',e=>{
+e.preventDefault();
+$('#f-tipo').selectedIndex=kind==='cor'?3:1;
+$('#f-msg').value=`${D['k_'+kind]} · ${$('#q-amb').value} · ${$('#q-area').value} · ${D.q_style}: ${$('#q-est').value}`;
+(window.rmRoute?rmRoute('contato'):$('#contato').scrollIntoView({behavior:reduce?'auto':'smooth'}));
+setTimeout(()=>$('#f-nome').focus({preventScroll:true}),800);
+});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.wipe').forEach(w=>w.classList.add('in'));io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>{if(!el.closest('.hero'))io.observe(el)});
+$$('.wipe').forEach(w=>{if(!w.closest('.pc'))io.observe(w.parentElement)});
+
+/* scroll */
+const hdr=$('#hdr'),prog=$('#progress'),topb=$('#topb'),exp=$('#exp'),fb=$('#fillbar'),stepsEl=$('#steps'),sts=$$('.st'),clamp=v=>Math.max(0,Math.min(1,v));
+function onScroll(){
+const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
+hdr.classList.toggle('solid',scrollY>30);prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;topb.classList.toggle('on',scrollY>vh);
+$$('.fill').forEach(h=>{const r=h.getBoundingClientRect();h.style.setProperty('--p',reduce?1:clamp((vh*.92-r.top)/(vh*.5)))});
+const b=exp.getBoundingClientRect(),p=reduce?1:clamp(-b.top/(b.height-vh));
+exp.style.setProperty('--i',(18*(1-p)).toFixed(2)+'%');exp.style.setProperty('--e',clamp((p-.4)/.45).toFixed(3));
+const sb=stepsEl.getBoundingClientRect(),sp=reduce?1:clamp((vh*.8-sb.top)/(vh*.5)),vert=innerWidth<=900;
+fb.style[vert?'height':'width']=sp*100+'%';fb.style[vert?'width':'height']='';
+sts.forEach((s,i)=>s.classList.toggle('lit',sp>=i/(sts.length-1)-.02));
+}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+addEventListener('resize',onScroll);
+topb.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+/* cursor */
+if(fine&&!reduce){
+const c=$('#cur');let cx=0,cy=0,tx=0,ty=0;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;c.classList.add('on')});
+document.addEventListener('mouseleave',()=>c.classList.remove('on'));
+const loop=()=>{cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+document.addEventListener('mouseover',e=>c.classList.toggle('big',!!e.target.closest('.pc .img')));
+}
+
+/* menu */
+const menu=$('#menu'),nav=$('#nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* formulários (prévia) */
+const ok=$('#ok');
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-nome').value.trim(),t=$('#f-tel').value.trim();ok.style.display='block';ok.textContent=(!n||!t)?D.fm_err:D.fm_ok(n)});
+$('#news').addEventListener('submit',e=>{e.preventDefault();$('#nok').textContent=$('#n-mail').value.includes('@')?D.ft_nok:D.ft_nerr});
+
+apply(startLang,true);go(0);onScroll();
+}
+</script>
+<script>
+{const G={inicio:['inicio','sobre','exp'],projetos:['projetos'],servicos:['servicos'],processo:['processo','faq'],contato:['contato']};
+const all=Object.values(G).flat();const owner=id=>Object.keys(G).find(k=>G[k].includes(id));
+function route(id,push){id=id||'inicio';const pg=owner(id)||'inicio';
+ all.forEach(x=>{const el=document.getElementById(x);if(el)el.style.display=G[pg].includes(x)?'':'none'});
+ document.querySelectorAll('#nav a').forEach(a=>{const o=owner(a.getAttribute('href').slice(1));a.toggleAttribute('aria-current',o===pg)});
+ if(push)history.pushState(null,'','#'+id);
+ const el=document.getElementById(id);
+ if(id===pg||id==='inicio')window.scrollTo(0,0);else if(el)el.scrollIntoView();
+ requestAnimationFrame(()=>window.dispatchEvent(new Event('scroll')));
+ document.querySelectorAll('#'+G[pg].join(',#')).forEach(sec=>sec.querySelectorAll('.rv,.wipe,[class*="rv"]').forEach(()=>{}));
+}
+window.rmRoute=id=>route(id,true);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!all.includes(id))return;e.preventDefault();e.stopPropagation();route(id,true);const n=document.getElementById('nav');if(n)n.classList.remove('open')},true);
+addEventListener('popstate',()=>route(location.hash.slice(1)));
+route(location.hash.slice(1));}
+</script>
+</body>
+</html>
