@@ -1,21 +1,6 @@
 {
   "posts": [
     {
-      "body_pt": "Para celebrar o lançamento da BELIGHT, a **taxa inicial dos planos Padrão e Premium está com 30% de desconto**.\n\n- Padrão: ¥30,000 → ¥21,000 (sem imposto)\n- Premium: ¥50,000 → ¥35,000 (sem imposto)\n\nO plano Essencial nunca tem taxa inicial. Veja os detalhes na [página da promoção](promo.html).",
-      "summary_en": "30% off the setup fee for the Standard and Premium plans, for a limited time.",
-      "body_en": "To celebrate BELIGHT's launch, the **setup fee for Standard and Premium is 30% off**.\n\n- Standard: ¥30,000 → ¥21,000 (excl. tax)\n- Premium: ¥50,000 → ¥35,000 (excl. tax)\n\nThe Entry plan never has a setup fee. See the [campaign page](promo.html) for details.",
-      "title_pt": "Começou a nossa promoção de abertura",
-      "date": "2026-12-08",
-      "summary_ja": "スタンダード・プレミアムの初期費用が30%OFF。期間限定のキャンペーンです。",
-      "title_en": "Our Opening Campaign has started",
-      "body_ja": "BELIGHTのスタートを記念して、**スタンダード・プレミアムの初期費用を30%OFF**でご提供しています。\n\n- スタンダード：¥30,000 → ¥21,000（税抜）\n- プレミアム：¥50,000 → ¥35,000（税抜）\n\nエントリープランは、いつでも初期費用0円です。詳しくは[キャンペーンページ](promo.html)をご覧ください。",
-      "id": "campaign-start",
-      "image": "img/news/campaign.webp",
-      "summary_pt": "30% de desconto na taxa inicial dos planos Padrão e Premium, por tempo limitado.",
-      "title_ja": "オープン記念キャンペーン",
-      "category": "campaign"
-    },
-    {
       "body_pt": "Lançamos o site oficial da BELIGHT Digital Solutions.\n\nOferecemos sites por mensalidade, Google Maps e design gráfico, em japonês, português e inglês.\n\nConsulta e orçamento grátis. [Fale conosco](contact.html).",
       "summary_en": "Websites on a monthly plan and Google Maps support, in Japanese, Portuguese and English.",
       "body_en": "We have launched the official BELIGHT Digital Solutions website.\n\nWe offer websites on a monthly plan, Google Maps support and graphic design, in Japanese, Portuguese and English.\n\nConsultations and quotes are free. Feel free to [contact us](contact.html).",
@@ -29,6 +14,22 @@
       "summary_pt": "Sites por mensalidade e Google Maps, em japonês, português e inglês.",
       "title_ja": "BELIGHT Digital Solutionsのサイトを公開しました",
       "category": "news"
+    },
+    {
+      "draft": false,
+      "body_pt": "Comece 2027 mais perto dos seus clientes.\n\n\n\nContratando um site novo até 31 de janeiro de 2027, \\*\\*¥11,000 em opcionais (com imposto) saem por ¥0\\*\\*.\n\n\n\n\\- 2 canais à escolha entre LINE oficial, Instagram, WhatsApp Business e página do Facebook (¥5,500 cada, com imposto)\n\n\\- Vale para os planos Essencial e Padrão (o PRO já inclui os 4)\n\n\\- Na contratação junto com o site. O valor do site é cobrado à parte.\n\n\n\nVeja os detalhes na \\[página da campanha](https://belightdigitalsolutions.com/pt/promo.html). Consulta e orçamento grátis.",
+      "summary_en": "Until January 31, 2027: get a new website and we set up up to 2 contact channels (LINE, Instagram, WhatsApp or Facebook) for ¥0.",
+      "body_en": "Start 2027 closer to your customers.\n\n\n\nSign up for a new website by January 31, 2027 and \\*\\*¥11,000 of options (incl. tax) are ¥0\\*\\*.\n\n\n\n\\- 2 channels of your choice: LINE Official Account, Instagram, WhatsApp Business or Facebook Page (¥5,500 each, incl. tax)\n\n\\- For the Entry and Standard plans (PRO already includes all 4)\n\n\\- When contracted together with a website. The website is charged separately.\n\n\n\nSee the \\[campaign page](https://belightdigitalsolutions.com/en/promo.html) for details. Consultations and quotes are free.",
+      "title_pt": "Começou a Campanha de Ano Novo 2027 !",
+      "date": "2026-12-25",
+      "summary_ja": "2027年1月31日まで。ホームページの新規ご契約で、LINE・Instagram・WhatsApp・Facebookの窓口を2つまで0円で開設します。",
+      "title_en": "Our New Year Campaign 2027 has started !",
+      "body_ja": "新しい一年を、お客様とつながるサイトで始めませんか。\n\n\n\n2027年1月31日までにホームページを新規でご契約いただくと、\\*\\*オプション11,000円分（税込）が0円\\*\\*になります。\n\n\n\n\\- LINE公式アカウント・Instagram・WhatsApp Business・Facebookページから、お好きな窓口を2つ（各 ¥5,500・税込）\n\n\\- 対象：エントリー・スタンダード（プロには4つすべてが含まれています）\n\n\\- ホームページ制作とセットでのご契約が対象です。制作料金は別途かかります。\n\n\n\n詳しくは\\[キャンペーンページ](https://belightdigitalsolutions.com/promo.html)をご覧ください。ご相談・お見積りは無料です。",
+      "id": "new-year-2027",
+      "image": "/img/news/new-year-2027.jpg",
+      "summary_pt": "Até 31/01/2027: contrate um site novo e configuramos até 2 canais de atendimento (LINE, Instagram, WhatsApp ou Facebook) por ¥0.",
+      "title_ja": "新春キャンペーン2027を開始しました!",
+      "category": "campaign"
     }
   ]
 }
