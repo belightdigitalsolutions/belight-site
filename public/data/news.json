@@ -1,17 +1,17 @@
 {
   "posts": [
     {
-      "body_pt": "Lançamos o site oficial da BELIGHT Digital Solutions.\n\nOferecemos sites por mensalidade, Google Maps e design gráfico, em japonês, português e inglês.\n\nConsulta e orçamento grátis. [Fale conosco](contact.html).",
-      "summary_en": "Websites on a monthly plan and Google Maps support, in Japanese, Portuguese and English.",
-      "body_en": "We have launched the official BELIGHT Digital Solutions website.\n\nWe offer websites on a monthly plan, Google Maps support and graphic design, in Japanese, Portuguese and English.\n\nConsultations and quotes are free. Feel free to [contact us](contact.html).",
+      "body_pt": "Lançamos o site oficial da BELIGHT Digital Solutions.\n\nOferecemos criação de sites, configuração do Google Maps e manutenção depois da publicação, em japonês, português e inglês.\n\nConsulta e orçamento grátis. [Fale conosco](contact.html).",
+      "summary_en": "Website design and Google Maps support, in Japanese, Portuguese and English.",
+      "body_en": "We have launched the official BELIGHT Digital Solutions website.\n\nWe offer website design, Google Maps setup and care after launch, in Japanese, Portuguese and English.\n\nConsultations and quotes are free. Feel free to [contact us](contact.html).",
       "title_pt": "O site da BELIGHT Digital Solutions está no ar",
       "date": "2026-12-07",
-      "summary_ja": "月額制のホームページ制作とGoogleマップ対策を、日本語・ポルトガル語・英語でご案内します。",
+      "summary_ja": "ホームページ制作とGoogleマップ対策を、日本語・ポルトガル語・英語でご案内します。",
       "title_en": "The BELIGHT Digital Solutions website is live",
-      "body_ja": "このたび、BELIGHT Digital Solutionsの公式サイトを公開しました。\n\n月額制のホームページ制作、Googleマップ対策、グラフィックデザインを、日本語・ポルトガル語・英語でご提供します。\n\nご相談・お見積りは無料です。お気軽に[お問い合わせ](contact.html)ください。",
+      "body_ja": "このたび、BELIGHT Digital Solutionsの公式サイトを公開しました。\n\nホームページ制作、Googleマップ対策、公開後の保守・更新を、日本語・ポルトガル語・英語でご提供します。\n\nご相談・お見積りは無料です。お気軽に[お問い合わせ](contact.html)ください。",
       "id": "site-open",
       "image": "img/news/site-open.webp",
-      "summary_pt": "Sites por mensalidade e Google Maps, em japonês, português e inglês.",
+      "summary_pt": "Criação de sites e Google Maps, em japonês, português e inglês.",
       "title_ja": "BELIGHT Digital Solutionsのサイトを公開しました",
       "category": "news"
     },
